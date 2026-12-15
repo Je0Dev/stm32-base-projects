@@ -1,0 +1,2168 @@
+ARM GAS  /tmp/ccCyluGC.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"stm32f4xx_nucleo.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c"
+  20              		.section	.text.ADCx_MspInit,"ax",%progbits
+  21              		.align	1
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	ADCx_MspInit:
+  27              	.LVL0:
+  28              	.LFB248:
+   1:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+   2:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ******************************************************************************
+   3:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @file    stm32f4xx_nucleo.c
+   4:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @author  MCD Application Team
+   5:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief   This file provides set of firmware functions to manage:
+   6:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *          - LEDs and push-button available on STM32F4XX-Nucleo Kit 
+   7:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *            from STMicroelectronics
+   8:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *          - LCD, joystick and microSD available on Adafruit 1.8" TFT LCD 
+   9:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *            shield (reference ID 802)
+  10:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ******************************************************************************
+  11:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @attention
+  12:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *
+  13:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * Copyright (c) 2017 STMicroelectronics.
+  14:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * All rights reserved.
+  15:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *
+  16:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  17:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * in the root directory of this software component.
+  18:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  19:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *
+  20:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ******************************************************************************
+  21:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+  22:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+  23:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* Includes ------------------------------------------------------------------*/
+  24:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #include "stm32f4xx_nucleo.h"
+  25:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  26:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup BSP BSP
+  27:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  28:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  29:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  30:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO STM32F4XX NUCLEO
+ARM GAS  /tmp/ccCyluGC.s 			page 2
+
+
+  31:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  32:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */   
+  33:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+  34:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL STM32F4XX NUCLEO LOW LEVEL
+  35:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief This file provides set of firmware functions to manage Leds and push-button
+  36:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *        available on STM32F4xx-Nucleo Kit from STMicroelectronics.
+  37:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  38:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  39:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  40:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_TypesDefinitions STM32F4XX NUCLEO LOW LEVEL Privat
+  41:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  42:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  43:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  44:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+  45:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  46:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  47:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  48:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Defines STM32F4XX NUCLEO LOW LEVEL Private Defines
+  49:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  50:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  51:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  52:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  53:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief STM32F4xx NUCLEO BSP Driver version number V1.2.9
+  54:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+  55:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_MAIN   (0x01) /*!< [31:24] main version */
+  56:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_SUB1   (0x02) /*!< [23:16] sub1 version */
+  57:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_SUB2   (0x09) /*!< [15:8]  sub2 version */
+  58:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_RC     (0x00) /*!< [7:0]  release candidate */ 
+  59:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION        ((__STM32F4xx_NUCLEO_BSP_VERSION_MAIN << 24)\
+  60:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                                              |(__STM32F4xx_NUCLEO_BSP_VERSION_SUB1 << 16)\
+  61:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                                              |(__STM32F4xx_NUCLEO_BSP_VERSION_SUB2 << 8 )\
+  62:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                                              |(__STM32F4xx_NUCLEO_BSP_VERSION_RC))   
+  63:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  64:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  65:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief LINK SD Card
+  66:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+  67:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define SD_DUMMY_BYTE            0xFF    
+  68:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define SD_NO_RESPONSE_EXPECTED  0x80
+  69:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  70:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  71:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+  72:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  73:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  74:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Macros STM32F4XX NUCLEO LOW LEVEL Private Macros
+  75:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  76:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  77:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  78:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+  79:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  80:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  81:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Variables STM32F4XX NUCLEO LOW LEVEL Private Varia
+  82:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  83:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  84:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** GPIO_TypeDef* GPIO_PORT[LEDn] = {LED2_GPIO_PORT};
+  85:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  86:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** const uint16_t GPIO_PIN[LEDn] = {LED2_PIN};
+  87:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ARM GAS  /tmp/ccCyluGC.s 			page 3
+
+
+  88:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** GPIO_TypeDef* BUTTON_PORT[BUTTONn] = {KEY_BUTTON_GPIO_PORT}; 
+  89:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** const uint16_t BUTTON_PIN[BUTTONn] = {KEY_BUTTON_PIN}; 
+  90:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** const uint8_t BUTTON_IRQn[BUTTONn] = {KEY_BUTTON_EXTI_IRQn};
+  91:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  92:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  93:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****  * @brief BUS variables
+  94:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****  */
+  95:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  96:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef ADAFRUIT_TFT_JOY_SD_ID802
+  97:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_SPI_MODULE_ENABLED
+  98:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint32_t SpixTimeout = NUCLEO_SPIx_TIMEOUT_MAX; /*<! Value of Timeout when SPI communication fails 
+  99:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static SPI_HandleTypeDef hnucleo_Spi;
+ 100:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_SPI_MODULE_ENABLED */
+ 101:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 102:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_ADC_MODULE_ENABLED
+ 103:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static ADC_HandleTypeDef hnucleo_Adc;
+ 104:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* ADC channel configuration structure declaration */
+ 105:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static ADC_ChannelConfTypeDef sConfig;
+ 106:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_ADC_MODULE_ENABLED */
+ 107:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* ADAFRUIT_TFT_JOY_SD_ID802 */
+ 108:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 109:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 110:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+ 111:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+ 112:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 113:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_FunctionPrototypes STM32F4XX NUCLEO LOW LEVEL Priv
+ 114:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+ 115:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 116:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef ADAFRUIT_TFT_JOY_SD_ID802
+ 117:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 118:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_SPI_MODULE_ENABLED
+ 119:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_Init(void);
+ 120:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_Write(uint8_t Value);
+ 121:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_WriteReadData(const uint8_t *DataIn, uint8_t *DataOut, uint16_t DataLegnth);
+ 122:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_Error(void);
+ 123:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_MspInit(SPI_HandleTypeDef *hspi);
+ 124:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 125:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* SD IO functions */
+ 126:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              SD_IO_Init(void);
+ 127:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              SD_IO_CSState(uint8_t state);
+ 128:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              SD_IO_WriteReadData(const uint8_t *DataIn, uint8_t *DataOut, uint16_t DataLength)
+ 129:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint8_t           SD_IO_WriteByte(uint8_t Data);
+ 130:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 131:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* LCD IO functions */
+ 132:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_Init(void);
+ 133:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_WriteData(uint8_t Data);
+ 134:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_WriteMultipleData(uint8_t *pData, uint32_t Size);
+ 135:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_WriteReg(uint8_t LCDReg);
+ 136:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_Delay(uint32_t delay);
+ 137:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_SPI_MODULE_ENABLED */
+ 138:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 139:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_ADC_MODULE_ENABLED
+ 140:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       ADCx_Init(void);
+ 141:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       ADCx_DeInit(void);
+ 142:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       ADCx_MspInit(ADC_HandleTypeDef *hadc);
+ 143:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void ADCx_MspDeInit(ADC_HandleTypeDef *hadc);
+ 144:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_ADC_MODULE_ENABLED */
+ARM GAS  /tmp/ccCyluGC.s 			page 4
+
+
+ 145:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 146:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* ADAFRUIT_TFT_JOY_SD_ID802 */
+ 147:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 148:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 149:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+ 150:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+ 151:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 152:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Functions STM32F4XX NUCLEO LOW LEVEL Private Funct
+ 153:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+ 154:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+ 155:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 156:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 157:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  This method returns the STM32F4xx NUCLEO BSP Driver revision
+ 158:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @retval version: 0xXYZR (8bits for each decimal, R for RC)
+ 159:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 160:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint32_t BSP_GetVersion(void)
+ 161:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 162:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return __STM32F4xx_NUCLEO_BSP_VERSION;
+ 163:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 164:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 165:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 166:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Configures LED GPIO.
+ 167:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be configured. 
+ 168:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 169:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2
+ 170:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 171:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_Init(Led_TypeDef Led)
+ 172:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 173:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+ 174:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 175:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable the GPIO_LED Clock */
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LEDx_GPIO_CLK_ENABLE(Led);
+ 177:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 178:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure the GPIO_LED pin */
+ 179:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = GPIO_PIN[Led];
+ 180:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 181:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 182:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 183:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 184:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(GPIO_PORT[Led], &GPIO_InitStruct);
+ 185:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 186:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET); 
+ 187:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 188:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 189:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 190:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  DeInit LEDs.
+ 191:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: LED to be de-init. 
+ 192:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of the following values:
+ 193:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg  LED2
+ 194:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @note Led DeInit does not disable the GPIO clock nor disable the Mfx 
+ 195:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 196:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_DeInit(Led_TypeDef Led)
+ 197:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 198:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 199:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 200:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Turn off LED */
+ 201:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET);
+ARM GAS  /tmp/ccCyluGC.s 			page 5
+
+
+ 202:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* DeInit the GPIO_LED pin */
+ 203:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   gpio_init_structure.Pin = GPIO_PIN[Led];
+ 204:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_DeInit(GPIO_PORT[Led], gpio_init_structure.Pin);
+ 205:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 206:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 207:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 208:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Turns selected LED On.
+ 209:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be set on. 
+ 210:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 211:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2
+ 212:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 213:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_On(Led_TypeDef Led)
+ 214:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 215:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_SET); 
+ 216:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 217:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 218:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 219:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Turns selected LED Off.
+ 220:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be set off. 
+ 221:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 222:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2
+ 223:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 224:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_Off(Led_TypeDef Led)
+ 225:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 226:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET); 
+ 227:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 228:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 229:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 230:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Toggles the selected LED.
+ 231:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be toggled. 
+ 232:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 233:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2  
+ 234:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 235:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_Toggle(Led_TypeDef Led)
+ 236:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 237:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_TogglePin(GPIO_PORT[Led], GPIO_PIN[Led]);
+ 238:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 239:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 240:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 241:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Configures Button GPIO and EXTI Line.
+ 242:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Button: Specifies the Button to be configured.
+ 243:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter should be: BUTTON_KEY
+ 244:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  ButtonMode: Specifies Button mode.
+ 245:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:   
+ 246:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg BUTTON_MODE_GPIO: Button will be used as simple IO 
+ 247:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg BUTTON_MODE_EXTI: Button will be connected to EXTI line with interrupt
+ 248:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *                            generation capability  
+ 249:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 250:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_PB_Init(Button_TypeDef Button, ButtonMode_TypeDef ButtonMode)
+ 251:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 252:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef GPIO_InitStruct;
+ 253:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 254:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable the BUTTON Clock */
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   BUTTONx_GPIO_CLK_ENABLE(Button);
+ 256:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 257:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(ButtonMode == BUTTON_MODE_GPIO)
+ 258:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ARM GAS  /tmp/ccCyluGC.s 			page 6
+
+
+ 259:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Configure Button pin as input */
+ 260:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pin = BUTTON_PIN[Button];
+ 261:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 262:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+ 263:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 265:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 266:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 267:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(ButtonMode == BUTTON_MODE_EXTI)
+ 268:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 269:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Configure Button pin as input with External interrupt */
+ 270:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pin = BUTTON_PIN[Button];
+ 271:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 272:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING; 
+ 273:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 274:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 275:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Enable and set Button EXTI Interrupt to the lowest priority */
+ 276:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_SetPriority((IRQn_Type)(BUTTON_IRQn[Button]), 0x0F, 0x00);
+ 277:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_EnableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 278:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 279:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 280:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 281:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 282:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Push Button DeInit.
+ 283:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Button: Button to be configured
+ 284:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter should be: BUTTON_KEY
+ 285:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @note PB DeInit does not disable the GPIO clock
+ 286:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 287:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_PB_DeInit(Button_TypeDef Button)
+ 288:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 289:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitTypeDef gpio_init_structure;
+ 290:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 291:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     gpio_init_structure.Pin = BUTTON_PIN[Button];
+ 292:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_DisableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 293:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_DeInit(BUTTON_PORT[Button], gpio_init_structure.Pin);
+ 294:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 295:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 296:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 297:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Returns the selected Button state.
+ 298:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Button: Specifies the Button to be checked.
+ 299:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter should be: BUTTON_KEY  
+ 300:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @retval The Button GPIO pin value.
+ 301:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 302:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint32_t BSP_PB_GetState(Button_TypeDef Button)
+ 303:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 304:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return HAL_GPIO_ReadPin(BUTTON_PORT[Button], BUTTON_PIN[Button]);
+ 305:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 306:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 307:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /******************************************************************************
+ 308:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                             BUS OPERATIONS
+ 309:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** *******************************************************************************/
+ 310:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef ADAFRUIT_TFT_JOY_SD_ID802
+ 311:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 312:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /******************************* SPI ********************************/
+ 313:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_SPI_MODULE_ENABLED
+ 314:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 315:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ARM GAS  /tmp/ccCyluGC.s 			page 7
+
+
+ 316:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Initializes SPI MSP.
+ 317:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 318:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void SPIx_MspInit(SPI_HandleTypeDef *hspi)
+ 319:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 320:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;  
+ 321:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 322:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /*** Configure the GPIOs ***/  
+ 323:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable GPIO clock */
+ 324:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   NUCLEO_SPIx_SCK_GPIO_CLK_ENABLE();
+ 325:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   NUCLEO_SPIx_MISO_MOSI_GPIO_CLK_ENABLE();
+ 326:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 327:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure SPI SCK */
+ 328:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = NUCLEO_SPIx_SCK_PIN;
+ 329:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 330:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull  = GPIO_PULLUP;
+ 331:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_HIGH;
+ 332:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Alternate = NUCLEO_SPIx_SCK_AF;
+ 333:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(NUCLEO_SPIx_SCK_GPIO_PORT, &GPIO_InitStruct);
+ 334:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 335:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure SPI MISO and MOSI */ 
+ 336:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = NUCLEO_SPIx_MOSI_PIN;
+ 337:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Alternate = NUCLEO_SPIx_MISO_MOSI_AF;
+ 338:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull  = GPIO_PULLDOWN;
+ 339:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(NUCLEO_SPIx_MISO_MOSI_GPIO_PORT, &GPIO_InitStruct);
+ 340:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 341:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = NUCLEO_SPIx_MISO_PIN;
+ 342:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull  = GPIO_PULLDOWN;
+ 343:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(NUCLEO_SPIx_MISO_MOSI_GPIO_PORT, &GPIO_InitStruct);
+ 344:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 345:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /*** Configure the SPI peripheral ***/ 
+ 346:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable SPI clock */
+ 347:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   NUCLEO_SPIx_CLK_ENABLE();
+ 348:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 349:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 350:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 351:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Initializes SPI HAL.
+ 352:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 353:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void SPIx_Init(void)
+ 354:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 355:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(HAL_SPI_GetState(&hnucleo_Spi) == HAL_SPI_STATE_RESET)
+ 356:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 357:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* SPI Config */
+ 358:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Instance = NUCLEO_SPIx;
+ 359:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       /* SPI baudrate is set to 12,5 MHz maximum (APB1/SPI_BaudRatePrescaler = 100/8 = 12,5 MHz) 
+ 360:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****        to verify these constraints:
+ 361:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****           - ST7735 LCD SPI interface max baudrate is 15MHz for write and 6.66MHz for read
+ 362:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****             Since the provided driver doesn't use read capability from LCD, only constraint 
+ 363:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****             on write baudrate is considered.
+ 364:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****           - SD card SPI interface max baudrate is 25MHz for write/read
+ 365:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****           - PCLK2 max frequency is 100 MHz 
+ 366:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****        */ 
+ 367:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;
+ 368:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.Direction = SPI_DIRECTION_2LINES;
+ 369:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.CLKPhase = SPI_PHASE_2EDGE;
+ 370:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.CLKPolarity = SPI_POLARITY_HIGH;
+ 371:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLED;
+ 372:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.CRCPolynomial = 7;
+ARM GAS  /tmp/ccCyluGC.s 			page 8
+
+
+ 373:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.DataSize = SPI_DATASIZE_8BIT;
+ 374:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.FirstBit = SPI_FIRSTBIT_MSB;
+ 375:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.NSS = SPI_NSS_SOFT;
+ 376:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.TIMode = SPI_TIMODE_DISABLED;
+ 377:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Spi.Init.Mode = SPI_MODE_MASTER;
+ 378:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 379:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     SPIx_MspInit(&hnucleo_Spi);
+ 380:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_SPI_Init(&hnucleo_Spi);
+ 381:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 382:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 383:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 384:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 385:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  SPI Write a byte to device
+ 386:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  DataIn: value to be written
+ 387:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  DataOut: value to be read
+ 388:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  DataLegnth: length of data
+ 389:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 390:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void SPIx_WriteReadData(const uint8_t *DataIn, uint8_t *DataOut, uint16_t DataLegnth)
+ 391:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 392:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 393:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 394:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   status = HAL_SPI_TransmitReceive(&hnucleo_Spi, (uint8_t*) DataIn, DataOut, DataLegnth, SpixTimeou
+ 395:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 396:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Check the communication status */
+ 397:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(status != HAL_OK)
+ 398:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 399:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Execute user timeout callback */
+ 400:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     SPIx_Error();
+ 401:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 402:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 403:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 404:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 405:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  SPI Write a byte to device.
+ 406:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Value: value to be written
+ 407:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 408:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void SPIx_Write(uint8_t Value)
+ 409:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 410:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 411:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   uint8_t data;
+ 412:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 413:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   status = HAL_SPI_TransmitReceive(&hnucleo_Spi, (uint8_t*) &Value, &data, 1, SpixTimeout);
+ 414:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 415:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Check the communication status */
+ 416:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(status != HAL_OK)
+ 417:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 418:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Execute user timeout callback */
+ 419:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     SPIx_Error();
+ 420:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 421:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 422:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 423:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 424:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  SPI error treatment function.
+ 425:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 426:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void SPIx_Error (void)
+ 427:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 428:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* De-initialize the SPI communication BUS */
+ 429:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_SPI_DeInit(&hnucleo_Spi);
+ARM GAS  /tmp/ccCyluGC.s 			page 9
+
+
+ 430:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 431:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Re-Initiaize the SPI communication BUS */
+ 432:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SPIx_Init();
+ 433:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 434:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 435:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /******************************************************************************
+ 436:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                             LINK OPERATIONS
+ 437:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** *******************************************************************************/
+ 438:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 439:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /********************************* LINK SD ************************************/
+ 440:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 441:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Initializes the SD Card and put it into StandBy State (Ready for 
+ 442:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *         data transfer).
+ 443:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 444:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void SD_IO_Init(void)
+ 445:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 446:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+ 447:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   uint8_t counter;
+ 448:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 449:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* SD_CS_GPIO Periph clock enable */
+ 450:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SD_CS_GPIO_CLK_ENABLE();
+ 451:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 452:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure SD_CS_PIN pin: SD Card CS pin */
+ 453:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = SD_CS_PIN;
+ 454:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 455:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull = GPIO_PULLUP;
+ 456:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_HIGH;
+ 457:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(SD_CS_GPIO_PORT, &GPIO_InitStruct);
+ 458:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 459:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /*------------Put SD in SPI mode--------------*/
+ 460:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* SD SPI Config */
+ 461:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SPIx_Init();
+ 462:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 463:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* SD chip select high */
+ 464:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SD_CS_HIGH();
+ 465:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 466:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Send dummy byte 0xFF, 10 times with CS high */
+ 467:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Rise CS and MOSI for 80 clocks cycles */
+ 468:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   for (counter = 0; counter <= 9; counter++)
+ 469:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 470:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Send dummy byte 0xFF */
+ 471:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     SD_IO_WriteByte(SD_DUMMY_BYTE);
+ 472:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 473:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 474:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 475:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 476:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief Set the SD_CS pin.
+ 477:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param val: pin value.
+ 478:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 479:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void SD_IO_CSState(uint8_t val)
+ 480:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 481:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(val == 1) 
+ 482:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 483:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     SD_CS_HIGH();
+ 484:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 485:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   else
+ 486:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ARM GAS  /tmp/ccCyluGC.s 			page 10
+
+
+ 487:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     SD_CS_LOW();
+ 488:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 489:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 490:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 491:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 492:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief Write a byte on the SD.
+ 493:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  DataIn: value to be written
+ 494:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  DataOut: value to be read
+ 495:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  DataLength: length of data
+ 496:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 497:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void SD_IO_WriteReadData(const uint8_t *DataIn, uint8_t *DataOut, uint16_t DataLength)
+ 498:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 499:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Send the byte */
+ 500:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SPIx_WriteReadData(DataIn, DataOut, DataLength);
+ 501:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 502:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 503:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 504:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Writes a byte on the SD.
+ 505:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Data: byte to send.
+ 506:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 507:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint8_t SD_IO_WriteByte(uint8_t Data)
+ 508:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 509:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   uint8_t tmp;
+ 510:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Send the byte */
+ 511:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SPIx_WriteReadData(&Data,&tmp,1);
+ 512:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return tmp;
+ 513:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 514:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 515:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /********************************* LINK LCD ***********************************/
+ 516:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 517:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Initializes the LCD.
+ 518:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 519:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void LCD_IO_Init(void)
+ 520:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 521:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+ 522:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****    
+ 523:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* LCD_CS_GPIO and LCD_DC_GPIO Periph clock enable */
+ 524:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_GPIO_CLK_ENABLE();
+ 525:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_DC_GPIO_CLK_ENABLE();
+ 526:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 527:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure LCD_CS_PIN pin: LCD Card CS pin */
+ 528:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = LCD_CS_PIN;
+ 529:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 530:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 531:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_HIGH;
+ 532:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(LCD_CS_GPIO_PORT, &GPIO_InitStruct);
+ 533:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 534:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure LCD_DC_PIN pin: LCD Card DC pin */
+ 535:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = LCD_DC_PIN;
+ 536:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(LCD_DC_GPIO_PORT, &GPIO_InitStruct);
+ 537:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 538:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* LCD chip select high */
+ 539:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_HIGH();
+ 540:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 541:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* LCD SPI Config */
+ 542:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SPIx_Init();
+ 543:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ARM GAS  /tmp/ccCyluGC.s 			page 11
+
+
+ 544:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 545:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 546:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Writes command to select the LCD register.
+ 547:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  LCDReg: Address of the selected register.
+ 548:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 549:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void LCD_IO_WriteReg(uint8_t LCDReg)
+ 550:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 551:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Reset LCD control line CS */
+ 552:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_LOW();
+ 553:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 554:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Set LCD data/command line DC to Low */
+ 555:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_DC_LOW();
+ 556:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 557:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Send Command */
+ 558:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SPIx_Write(LCDReg);
+ 559:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 560:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Deselect : Chip Select high */
+ 561:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_HIGH();
+ 562:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 563:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 564:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 565:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Writes data to select the LCD register.
+ 566:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *         This function must be used after st7735_WriteReg() function
+ 567:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Data: data to write to the selected register.
+ 568:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 569:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void LCD_IO_WriteData(uint8_t Data)
+ 570:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 571:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Reset LCD control line CS */
+ 572:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_LOW();
+ 573:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 574:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Set LCD data/command line DC to High */
+ 575:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_DC_HIGH();
+ 576:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 577:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Send Data */
+ 578:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   SPIx_Write(Data);
+ 579:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 580:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Deselect : Chip Select high */
+ 581:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_HIGH();
+ 582:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 583:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 584:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 585:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Writes register value.
+ 586:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  pData: Pointer on the register value
+ 587:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Size: Size of byte to transmit to the register
+ 588:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 589:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void LCD_IO_WriteMultipleData(uint8_t *pData, uint32_t Size)
+ 590:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 591:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   uint32_t counter = 0;
+ 592:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   __IO uint32_t data = 0;
+ 593:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 594:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Reset LCD control line CS */
+ 595:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_LOW();
+ 596:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 597:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Set LCD data/command line DC to High */
+ 598:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_DC_HIGH();
+ 599:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 600:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if (Size == 1)
+ARM GAS  /tmp/ccCyluGC.s 			page 12
+
+
+ 601:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 602:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Only 1 byte to be sent to LCD - general interface can be used */
+ 603:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Send Data */
+ 604:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     SPIx_Write(*pData);
+ 605:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 606:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   else
+ 607:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 608:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Several data should be sent in a raw */
+ 609:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Direct SPI accesses for optimization */
+ 610:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     for (counter = Size; counter != 0; counter--)
+ 611:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     {
+ 612:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       while(((hnucleo_Spi.Instance->SR) & SPI_FLAG_TXE) != SPI_FLAG_TXE)
+ 613:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       {
+ 614:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       }
+ 615:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       /* Need to invert bytes for LCD*/
+ 616:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       *((__IO uint8_t*)&hnucleo_Spi.Instance->DR) = *(pData+1);
+ 617:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       
+ 618:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       while(((hnucleo_Spi.Instance->SR) & SPI_FLAG_TXE) != SPI_FLAG_TXE)
+ 619:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       {
+ 620:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       }
+ 621:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       *((__IO uint8_t*)&hnucleo_Spi.Instance->DR) = *pData;
+ 622:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       counter--;
+ 623:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       pData += 2;
+ 624:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****       }
+ 625:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 626:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Wait until the bus is ready before releasing Chip select */ 
+ 627:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     while(((hnucleo_Spi.Instance->SR) & SPI_FLAG_BSY) != RESET)
+ 628:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     {
+ 629:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     } 
+ 630:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   } 
+ 631:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 632:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Empty the Rx fifo */
+ 633:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   data = *(&hnucleo_Spi.Instance->DR);
+ 634:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   UNUSED(data);
+ 635:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 636:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Deselect : Chip Select high */
+ 637:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LCD_CS_HIGH();
+ 638:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 639:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 640:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 641:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Wait for loop in ms.
+ 642:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Delay in ms.
+ 643:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 644:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void LCD_Delay(uint32_t Delay)
+ 645:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 646:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_Delay(Delay);
+ 647:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 648:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_SPI_MODULE_ENABLED */
+ 649:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 650:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /******************************* ADC driver ********************************/
+ 651:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_ADC_MODULE_ENABLED
+ 652:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 653:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 654:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Initializes ADC MSP.
+ 655:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 656:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void ADCx_MspInit(ADC_HandleTypeDef *hadc)
+ 657:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ARM GAS  /tmp/ccCyluGC.s 			page 13
+
+
+  29              		.loc 1 657 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 32
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 657 1 is_stmt 0 view .LVU1
+  34 0000 30B5     		push	{r4, r5, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 12
+  37              		.cfi_offset 4, -12
+  38              		.cfi_offset 5, -8
+  39              		.cfi_offset 14, -4
+  40 0002 89B0     		sub	sp, sp, #36
+  41              	.LCFI1:
+  42              		.cfi_def_cfa_offset 48
+ 658:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+  43              		.loc 1 658 3 is_stmt 1 view .LVU2
+ 659:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 660:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /*** Configure the GPIOs ***/  
+ 661:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable GPIO clock */
+ 662:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   NUCLEO_ADCx_GPIO_CLK_ENABLE();
+  44              		.loc 1 662 3 view .LVU3
+  45              	.LBB2:
+  46              		.loc 1 662 3 view .LVU4
+  47 0004 0025     		movs	r5, #0
+  48 0006 0195     		str	r5, [sp, #4]
+  49              		.loc 1 662 3 view .LVU5
+  50 0008 0F4C     		ldr	r4, .L3
+  51 000a 236B     		ldr	r3, [r4, #48]
+  52 000c 43F00203 		orr	r3, r3, #2
+  53 0010 2363     		str	r3, [r4, #48]
+  54              		.loc 1 662 3 view .LVU6
+  55 0012 236B     		ldr	r3, [r4, #48]
+  56 0014 03F00203 		and	r3, r3, #2
+  57 0018 0193     		str	r3, [sp, #4]
+  58              		.loc 1 662 3 view .LVU7
+  59 001a 019B     		ldr	r3, [sp, #4]
+  60              	.LBE2:
+  61              		.loc 1 662 3 view .LVU8
+ 663:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 664:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure the selected ADC Channel as analog input */
+ 665:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = NUCLEO_ADCx_GPIO_PIN ;
+  62              		.loc 1 665 3 view .LVU9
+  63              		.loc 1 665 23 is_stmt 0 view .LVU10
+  64 001c 0123     		movs	r3, #1
+  65 001e 0393     		str	r3, [sp, #12]
+ 666:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
+  66              		.loc 1 666 3 is_stmt 1 view .LVU11
+  67              		.loc 1 666 24 is_stmt 0 view .LVU12
+  68 0020 0323     		movs	r3, #3
+  69 0022 0493     		str	r3, [sp, #16]
+ 667:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  70              		.loc 1 667 3 is_stmt 1 view .LVU13
+  71              		.loc 1 667 24 is_stmt 0 view .LVU14
+  72 0024 0595     		str	r5, [sp, #20]
+ 668:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(NUCLEO_ADCx_GPIO_PORT, &GPIO_InitStruct);
+  73              		.loc 1 668 3 is_stmt 1 view .LVU15
+  74 0026 03A9     		add	r1, sp, #12
+ARM GAS  /tmp/ccCyluGC.s 			page 14
+
+
+  75 0028 0848     		ldr	r0, .L3+4
+  76              	.LVL1:
+  77              		.loc 1 668 3 is_stmt 0 view .LVU16
+  78 002a FFF7FEFF 		bl	HAL_GPIO_Init
+  79              	.LVL2:
+ 669:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 670:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /*** Configure the ADC peripheral ***/ 
+ 671:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable ADC clock */
+ 672:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   NUCLEO_ADCx_CLK_ENABLE(); 
+  80              		.loc 1 672 3 is_stmt 1 view .LVU17
+  81              	.LBB3:
+  82              		.loc 1 672 3 view .LVU18
+  83 002e 0295     		str	r5, [sp, #8]
+  84              		.loc 1 672 3 view .LVU19
+  85 0030 636C     		ldr	r3, [r4, #68]
+  86 0032 43F48073 		orr	r3, r3, #256
+  87 0036 6364     		str	r3, [r4, #68]
+  88              		.loc 1 672 3 view .LVU20
+  89 0038 636C     		ldr	r3, [r4, #68]
+  90 003a 03F48073 		and	r3, r3, #256
+  91 003e 0293     		str	r3, [sp, #8]
+  92              		.loc 1 672 3 view .LVU21
+  93 0040 029B     		ldr	r3, [sp, #8]
+  94              	.LBE3:
+  95              		.loc 1 672 3 view .LVU22
+ 673:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+  96              		.loc 1 673 1 is_stmt 0 view .LVU23
+  97 0042 09B0     		add	sp, sp, #36
+  98              	.LCFI2:
+  99              		.cfi_def_cfa_offset 12
+ 100              		@ sp needed
+ 101 0044 30BD     		pop	{r4, r5, pc}
+ 102              	.L4:
+ 103 0046 00BF     		.align	2
+ 104              	.L3:
+ 105 0048 00380240 		.word	1073887232
+ 106 004c 00040240 		.word	1073873920
+ 107              		.cfi_endproc
+ 108              	.LFE248:
+ 110              		.section	.text.ADCx_MspDeInit,"ax",%progbits
+ 111              		.align	1
+ 112              		.syntax unified
+ 113              		.thumb
+ 114              		.thumb_func
+ 116              	ADCx_MspDeInit:
+ 117              	.LVL3:
+ 118              	.LFB249:
+ 674:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 675:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 676:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  DeInitializes ADC MSP.
+ 677:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @note ADC DeInit does not disable the GPIO clock
+ 678:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 679:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void ADCx_MspDeInit(ADC_HandleTypeDef *hadc)
+ 680:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 119              		.loc 1 680 1 is_stmt 1 view -0
+ 120              		.cfi_startproc
+ 121              		@ args = 0, pretend = 0, frame = 24
+ARM GAS  /tmp/ccCyluGC.s 			page 15
+
+
+ 122              		@ frame_needed = 0, uses_anonymous_args = 0
+ 123              		.loc 1 680 1 is_stmt 0 view .LVU25
+ 124 0000 00B5     		push	{lr}
+ 125              	.LCFI3:
+ 126              		.cfi_def_cfa_offset 4
+ 127              		.cfi_offset 14, -4
+ 128 0002 87B0     		sub	sp, sp, #28
+ 129              	.LCFI4:
+ 130              		.cfi_def_cfa_offset 32
+ 681:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+ 131              		.loc 1 681 3 is_stmt 1 view .LVU26
+ 682:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 683:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /*** DeInit the ADC peripheral ***/ 
+ 684:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Disable ADC clock */
+ 685:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   NUCLEO_ADCx_CLK_DISABLE(); 
+ 132              		.loc 1 685 3 view .LVU27
+ 133 0004 054A     		ldr	r2, .L7
+ 134 0006 536C     		ldr	r3, [r2, #68]
+ 135 0008 23F48073 		bic	r3, r3, #256
+ 136 000c 5364     		str	r3, [r2, #68]
+ 686:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 687:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure the selected ADC Channel as analog input */
+ 688:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = NUCLEO_ADCx_GPIO_PIN ;
+ 137              		.loc 1 688 3 view .LVU28
+ 138              		.loc 1 688 23 is_stmt 0 view .LVU29
+ 139 000e 0121     		movs	r1, #1
+ 140 0010 0191     		str	r1, [sp, #4]
+ 689:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_DeInit(NUCLEO_ADCx_GPIO_PORT, GPIO_InitStruct.Pin);
+ 141              		.loc 1 689 3 is_stmt 1 view .LVU30
+ 142 0012 0348     		ldr	r0, .L7+4
+ 143              	.LVL4:
+ 144              		.loc 1 689 3 is_stmt 0 view .LVU31
+ 145 0014 FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 146              	.LVL5:
+ 690:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 691:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Disable GPIO clock has to be done by the application*/
+ 692:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* NUCLEO_ADCx_GPIO_CLK_DISABLE(); */
+ 693:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 147              		.loc 1 693 1 view .LVU32
+ 148 0018 07B0     		add	sp, sp, #28
+ 149              	.LCFI5:
+ 150              		.cfi_def_cfa_offset 4
+ 151              		@ sp needed
+ 152 001a 00BD     		pop	{pc}
+ 153              	.L8:
+ 154              		.align	2
+ 155              	.L7:
+ 156 001c 00380240 		.word	1073887232
+ 157 0020 00040240 		.word	1073873920
+ 158              		.cfi_endproc
+ 159              	.LFE249:
+ 161              		.section	.text.ADCx_Init,"ax",%progbits
+ 162              		.align	1
+ 163              		.syntax unified
+ 164              		.thumb
+ 165              		.thumb_func
+ 167              	ADCx_Init:
+ARM GAS  /tmp/ccCyluGC.s 			page 16
+
+
+ 168              	.LFB250:
+ 694:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 695:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 696:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Initializes ADC HAL.
+ 697:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 698:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void ADCx_Init(void)
+ 699:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 169              		.loc 1 699 1 is_stmt 1 view -0
+ 170              		.cfi_startproc
+ 171              		@ args = 0, pretend = 0, frame = 0
+ 172              		@ frame_needed = 0, uses_anonymous_args = 0
+ 173 0000 10B5     		push	{r4, lr}
+ 174              	.LCFI6:
+ 175              		.cfi_def_cfa_offset 8
+ 176              		.cfi_offset 4, -8
+ 177              		.cfi_offset 14, -4
+ 700:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(HAL_ADC_GetState(&hnucleo_Adc) == HAL_ADC_STATE_RESET)
+ 178              		.loc 1 700 3 view .LVU34
+ 179              		.loc 1 700 6 is_stmt 0 view .LVU35
+ 180 0002 0E48     		ldr	r0, .L13
+ 181 0004 FFF7FEFF 		bl	HAL_ADC_GetState
+ 182              	.LVL6:
+ 183              		.loc 1 700 5 discriminator 1 view .LVU36
+ 184 0008 00B1     		cbz	r0, .L12
+ 185              	.L9:
+ 701:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 702:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* ADC Config */
+ 703:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Instance                   = NUCLEO_ADCx;
+ 704:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ClockPrescaler        = ADC_CLOCKPRESCALER_PCLK_DIV4; /* (must not exceed 36MH
+ 705:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.Resolution            = ADC_RESOLUTION12b;
+ 706:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DataAlign             = ADC_DATAALIGN_RIGHT;
+ 707:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ContinuousConvMode    = DISABLE;
+ 708:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DiscontinuousConvMode = DISABLE;
+ 709:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ExternalTrigConvEdge  = ADC_EXTERNALTRIGCONVEDGE_NONE;
+ 710:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.EOCSelection          = EOC_SINGLE_CONV;
+ 711:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.NbrOfConversion       = 1;
+ 712:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DMAContinuousRequests = DISABLE;    
+ 713:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 714:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     ADCx_MspInit(&hnucleo_Adc);
+ 715:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_ADC_Init(&hnucleo_Adc);
+ 716:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 717:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 186              		.loc 1 717 1 view .LVU37
+ 187 000a 10BD     		pop	{r4, pc}
+ 188              	.L12:
+ 703:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ClockPrescaler        = ADC_CLOCKPRESCALER_PCLK_DIV4; /* (must not exceed 36MH
+ 189              		.loc 1 703 5 is_stmt 1 view .LVU38
+ 703:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ClockPrescaler        = ADC_CLOCKPRESCALER_PCLK_DIV4; /* (must not exceed 36MH
+ 190              		.loc 1 703 44 is_stmt 0 view .LVU39
+ 191 000c 0B4C     		ldr	r4, .L13
+ 192 000e 0C4B     		ldr	r3, .L13+4
+ 193 0010 2360     		str	r3, [r4]
+ 704:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.Resolution            = ADC_RESOLUTION12b;
+ 194              		.loc 1 704 5 is_stmt 1 view .LVU40
+ 704:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.Resolution            = ADC_RESOLUTION12b;
+ 195              		.loc 1 704 44 is_stmt 0 view .LVU41
+ 196 0012 4FF48033 		mov	r3, #65536
+ARM GAS  /tmp/ccCyluGC.s 			page 17
+
+
+ 197 0016 6360     		str	r3, [r4, #4]
+ 705:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DataAlign             = ADC_DATAALIGN_RIGHT;
+ 198              		.loc 1 705 5 is_stmt 1 view .LVU42
+ 705:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DataAlign             = ADC_DATAALIGN_RIGHT;
+ 199              		.loc 1 705 44 is_stmt 0 view .LVU43
+ 200 0018 A060     		str	r0, [r4, #8]
+ 706:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ContinuousConvMode    = DISABLE;
+ 201              		.loc 1 706 5 is_stmt 1 view .LVU44
+ 706:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ContinuousConvMode    = DISABLE;
+ 202              		.loc 1 706 44 is_stmt 0 view .LVU45
+ 203 001a E060     		str	r0, [r4, #12]
+ 707:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DiscontinuousConvMode = DISABLE;
+ 204              		.loc 1 707 5 is_stmt 1 view .LVU46
+ 707:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DiscontinuousConvMode = DISABLE;
+ 205              		.loc 1 707 44 is_stmt 0 view .LVU47
+ 206 001c 2076     		strb	r0, [r4, #24]
+ 708:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ExternalTrigConvEdge  = ADC_EXTERNALTRIGCONVEDGE_NONE;
+ 207              		.loc 1 708 5 is_stmt 1 view .LVU48
+ 708:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.ExternalTrigConvEdge  = ADC_EXTERNALTRIGCONVEDGE_NONE;
+ 208              		.loc 1 708 44 is_stmt 0 view .LVU49
+ 209 001e 84F82000 		strb	r0, [r4, #32]
+ 709:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.EOCSelection          = EOC_SINGLE_CONV;
+ 210              		.loc 1 709 5 is_stmt 1 view .LVU50
+ 709:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.EOCSelection          = EOC_SINGLE_CONV;
+ 211              		.loc 1 709 44 is_stmt 0 view .LVU51
+ 212 0022 E062     		str	r0, [r4, #44]
+ 710:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.NbrOfConversion       = 1;
+ 213              		.loc 1 710 5 is_stmt 1 view .LVU52
+ 710:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.NbrOfConversion       = 1;
+ 214              		.loc 1 710 44 is_stmt 0 view .LVU53
+ 215 0024 0122     		movs	r2, #1
+ 216 0026 6261     		str	r2, [r4, #20]
+ 711:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DMAContinuousRequests = DISABLE;    
+ 217              		.loc 1 711 5 is_stmt 1 view .LVU54
+ 711:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Init.DMAContinuousRequests = DISABLE;    
+ 218              		.loc 1 711 44 is_stmt 0 view .LVU55
+ 219 0028 E261     		str	r2, [r4, #28]
+ 712:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 220              		.loc 1 712 5 is_stmt 1 view .LVU56
+ 712:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 221              		.loc 1 712 44 is_stmt 0 view .LVU57
+ 222 002a 84F83000 		strb	r0, [r4, #48]
+ 714:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_ADC_Init(&hnucleo_Adc);
+ 223              		.loc 1 714 5 is_stmt 1 view .LVU58
+ 224 002e 2046     		mov	r0, r4
+ 225 0030 FFF7FEFF 		bl	ADCx_MspInit
+ 226              	.LVL7:
+ 715:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 227              		.loc 1 715 5 view .LVU59
+ 228 0034 2046     		mov	r0, r4
+ 229 0036 FFF7FEFF 		bl	HAL_ADC_Init
+ 230              	.LVL8:
+ 231              		.loc 1 717 1 is_stmt 0 view .LVU60
+ 232 003a E6E7     		b	.L9
+ 233              	.L14:
+ 234              		.align	2
+ 235              	.L13:
+ARM GAS  /tmp/ccCyluGC.s 			page 18
+
+
+ 236 003c 00000000 		.word	hnucleo_Adc
+ 237 0040 00200140 		.word	1073815552
+ 238              		.cfi_endproc
+ 239              	.LFE250:
+ 241              		.section	.text.ADCx_DeInit,"ax",%progbits
+ 242              		.align	1
+ 243              		.syntax unified
+ 244              		.thumb
+ 245              		.thumb_func
+ 247              	ADCx_DeInit:
+ 248              	.LFB251:
+ 718:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 719:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 720:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Initializes ADC HAL.
+ 721:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 722:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void ADCx_DeInit(void)
+ 723:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 249              		.loc 1 723 1 is_stmt 1 view -0
+ 250              		.cfi_startproc
+ 251              		@ args = 0, pretend = 0, frame = 0
+ 252              		@ frame_needed = 0, uses_anonymous_args = 0
+ 253 0000 10B5     		push	{r4, lr}
+ 254              	.LCFI7:
+ 255              		.cfi_def_cfa_offset 8
+ 256              		.cfi_offset 4, -8
+ 257              		.cfi_offset 14, -4
+ 724:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     hnucleo_Adc.Instance   = NUCLEO_ADCx;
+ 258              		.loc 1 724 5 view .LVU62
+ 259              		.loc 1 724 28 is_stmt 0 view .LVU63
+ 260 0002 054C     		ldr	r4, .L17
+ 261 0004 054B     		ldr	r3, .L17+4
+ 262 0006 2360     		str	r3, [r4]
+ 725:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 726:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_ADC_DeInit(&hnucleo_Adc);
+ 263              		.loc 1 726 5 is_stmt 1 view .LVU64
+ 264 0008 2046     		mov	r0, r4
+ 265 000a FFF7FEFF 		bl	HAL_ADC_DeInit
+ 266              	.LVL9:
+ 727:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     ADCx_MspDeInit(&hnucleo_Adc);
+ 267              		.loc 1 727 5 view .LVU65
+ 268 000e 2046     		mov	r0, r4
+ 269 0010 FFF7FEFF 		bl	ADCx_MspDeInit
+ 270              	.LVL10:
+ 728:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 271              		.loc 1 728 1 is_stmt 0 view .LVU66
+ 272 0014 10BD     		pop	{r4, pc}
+ 273              	.L18:
+ 274 0016 00BF     		.align	2
+ 275              	.L17:
+ 276 0018 00000000 		.word	hnucleo_Adc
+ 277 001c 00200140 		.word	1073815552
+ 278              		.cfi_endproc
+ 279              	.LFE251:
+ 281              		.section	.text.BSP_GetVersion,"ax",%progbits
+ 282              		.align	1
+ 283              		.global	BSP_GetVersion
+ 284              		.syntax unified
+ARM GAS  /tmp/ccCyluGC.s 			page 19
+
+
+ 285              		.thumb
+ 286              		.thumb_func
+ 288              	BSP_GetVersion:
+ 289              	.LFB239:
+ 161:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return __STM32F4xx_NUCLEO_BSP_VERSION;
+ 290              		.loc 1 161 1 is_stmt 1 view -0
+ 291              		.cfi_startproc
+ 292              		@ args = 0, pretend = 0, frame = 0
+ 293              		@ frame_needed = 0, uses_anonymous_args = 0
+ 294              		@ link register save eliminated.
+ 162:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 295              		.loc 1 162 3 view .LVU68
+ 163:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 296              		.loc 1 163 1 is_stmt 0 view .LVU69
+ 297 0000 0048     		ldr	r0, .L20
+ 298 0002 7047     		bx	lr
+ 299              	.L21:
+ 300              		.align	2
+ 301              	.L20:
+ 302 0004 00090201 		.word	16910592
+ 303              		.cfi_endproc
+ 304              	.LFE239:
+ 306              		.section	.text.BSP_LED_Init,"ax",%progbits
+ 307              		.align	1
+ 308              		.global	BSP_LED_Init
+ 309              		.syntax unified
+ 310              		.thumb
+ 311              		.thumb_func
+ 313              	BSP_LED_Init:
+ 314              	.LVL11:
+ 315              	.LFB240:
+ 172:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+ 316              		.loc 1 172 1 is_stmt 1 view -0
+ 317              		.cfi_startproc
+ 318              		@ args = 0, pretend = 0, frame = 24
+ 319              		@ frame_needed = 0, uses_anonymous_args = 0
+ 172:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+ 320              		.loc 1 172 1 is_stmt 0 view .LVU71
+ 321 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 322              	.LCFI8:
+ 323              		.cfi_def_cfa_offset 20
+ 324              		.cfi_offset 4, -20
+ 325              		.cfi_offset 5, -16
+ 326              		.cfi_offset 6, -12
+ 327              		.cfi_offset 7, -8
+ 328              		.cfi_offset 14, -4
+ 329 0002 87B0     		sub	sp, sp, #28
+ 330              	.LCFI9:
+ 331              		.cfi_def_cfa_offset 48
+ 332 0004 0446     		mov	r4, r0
+ 173:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 333              		.loc 1 173 3 is_stmt 1 view .LVU72
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 334              		.loc 1 176 3 view .LVU73
+ 335              	.LBB4:
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 336              		.loc 1 176 3 view .LVU74
+ARM GAS  /tmp/ccCyluGC.s 			page 20
+
+
+ 337 0006 0025     		movs	r5, #0
+ 338 0008 0095     		str	r5, [sp]
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 339              		.loc 1 176 3 view .LVU75
+ 340 000a 0F4B     		ldr	r3, .L24
+ 341 000c 1A6B     		ldr	r2, [r3, #48]
+ 342 000e 42F00102 		orr	r2, r2, #1
+ 343 0012 1A63     		str	r2, [r3, #48]
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 344              		.loc 1 176 3 view .LVU76
+ 345 0014 1B6B     		ldr	r3, [r3, #48]
+ 346 0016 03F00103 		and	r3, r3, #1
+ 347 001a 0093     		str	r3, [sp]
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 348              		.loc 1 176 3 view .LVU77
+ 349 001c 009B     		ldr	r3, [sp]
+ 350              	.LBE4:
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 351              		.loc 1 176 3 view .LVU78
+ 179:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 352              		.loc 1 179 3 view .LVU79
+ 179:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 353              		.loc 1 179 23 is_stmt 0 view .LVU80
+ 354 001e 2027     		movs	r7, #32
+ 355 0020 0197     		str	r7, [sp, #4]
+ 180:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 356              		.loc 1 180 3 is_stmt 1 view .LVU81
+ 180:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 357              		.loc 1 180 24 is_stmt 0 view .LVU82
+ 358 0022 0123     		movs	r3, #1
+ 359 0024 0293     		str	r3, [sp, #8]
+ 181:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 360              		.loc 1 181 3 is_stmt 1 view .LVU83
+ 181:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 361              		.loc 1 181 24 is_stmt 0 view .LVU84
+ 362 0026 0395     		str	r5, [sp, #12]
+ 182:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 363              		.loc 1 182 3 is_stmt 1 view .LVU85
+ 182:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 364              		.loc 1 182 25 is_stmt 0 view .LVU86
+ 365 0028 0223     		movs	r3, #2
+ 366 002a 0493     		str	r3, [sp, #16]
+ 184:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 367              		.loc 1 184 3 is_stmt 1 view .LVU87
+ 368 002c 074E     		ldr	r6, .L24+4
+ 369 002e 01A9     		add	r1, sp, #4
+ 370 0030 56F82000 		ldr	r0, [r6, r0, lsl #2]
+ 371              	.LVL12:
+ 184:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 372              		.loc 1 184 3 is_stmt 0 view .LVU88
+ 373 0034 FFF7FEFF 		bl	HAL_GPIO_Init
+ 374              	.LVL13:
+ 186:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 375              		.loc 1 186 3 is_stmt 1 view .LVU89
+ 376 0038 2A46     		mov	r2, r5
+ 377 003a 3946     		mov	r1, r7
+ 378 003c 56F82400 		ldr	r0, [r6, r4, lsl #2]
+ARM GAS  /tmp/ccCyluGC.s 			page 21
+
+
+ 379 0040 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 380              	.LVL14:
+ 187:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 381              		.loc 1 187 1 is_stmt 0 view .LVU90
+ 382 0044 07B0     		add	sp, sp, #28
+ 383              	.LCFI10:
+ 384              		.cfi_def_cfa_offset 20
+ 385              		@ sp needed
+ 386 0046 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 387              	.LVL15:
+ 388              	.L25:
+ 187:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 389              		.loc 1 187 1 view .LVU91
+ 390              		.align	2
+ 391              	.L24:
+ 392 0048 00380240 		.word	1073887232
+ 393 004c 00000000 		.word	GPIO_PORT
+ 394              		.cfi_endproc
+ 395              	.LFE240:
+ 397              		.section	.text.BSP_LED_DeInit,"ax",%progbits
+ 398              		.align	1
+ 399              		.global	BSP_LED_DeInit
+ 400              		.syntax unified
+ 401              		.thumb
+ 402              		.thumb_func
+ 404              	BSP_LED_DeInit:
+ 405              	.LVL16:
+ 406              	.LFB241:
+ 197:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 407              		.loc 1 197 1 is_stmt 1 view -0
+ 408              		.cfi_startproc
+ 409              		@ args = 0, pretend = 0, frame = 24
+ 410              		@ frame_needed = 0, uses_anonymous_args = 0
+ 197:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 411              		.loc 1 197 1 is_stmt 0 view .LVU93
+ 412 0000 30B5     		push	{r4, r5, lr}
+ 413              	.LCFI11:
+ 414              		.cfi_def_cfa_offset 12
+ 415              		.cfi_offset 4, -12
+ 416              		.cfi_offset 5, -8
+ 417              		.cfi_offset 14, -4
+ 418 0002 87B0     		sub	sp, sp, #28
+ 419              	.LCFI12:
+ 420              		.cfi_def_cfa_offset 40
+ 421 0004 0446     		mov	r4, r0
+ 198:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 422              		.loc 1 198 3 is_stmt 1 view .LVU94
+ 201:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* DeInit the GPIO_LED pin */
+ 423              		.loc 1 201 3 view .LVU95
+ 424 0006 074D     		ldr	r5, .L28
+ 425 0008 0022     		movs	r2, #0
+ 426 000a 2021     		movs	r1, #32
+ 427 000c 55F82000 		ldr	r0, [r5, r0, lsl #2]
+ 428              	.LVL17:
+ 201:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* DeInit the GPIO_LED pin */
+ 429              		.loc 1 201 3 is_stmt 0 view .LVU96
+ 430 0010 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ARM GAS  /tmp/ccCyluGC.s 			page 22
+
+
+ 431              	.LVL18:
+ 203:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_DeInit(GPIO_PORT[Led], gpio_init_structure.Pin);
+ 432              		.loc 1 203 3 is_stmt 1 view .LVU97
+ 203:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_DeInit(GPIO_PORT[Led], gpio_init_structure.Pin);
+ 433              		.loc 1 203 27 is_stmt 0 view .LVU98
+ 434 0014 2021     		movs	r1, #32
+ 435 0016 0191     		str	r1, [sp, #4]
+ 204:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 436              		.loc 1 204 3 is_stmt 1 view .LVU99
+ 437 0018 55F82400 		ldr	r0, [r5, r4, lsl #2]
+ 438 001c FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 439              	.LVL19:
+ 205:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 440              		.loc 1 205 1 is_stmt 0 view .LVU100
+ 441 0020 07B0     		add	sp, sp, #28
+ 442              	.LCFI13:
+ 443              		.cfi_def_cfa_offset 12
+ 444              		@ sp needed
+ 445 0022 30BD     		pop	{r4, r5, pc}
+ 446              	.LVL20:
+ 447              	.L29:
+ 205:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 448              		.loc 1 205 1 view .LVU101
+ 449              		.align	2
+ 450              	.L28:
+ 451 0024 00000000 		.word	GPIO_PORT
+ 452              		.cfi_endproc
+ 453              	.LFE241:
+ 455              		.section	.text.BSP_LED_On,"ax",%progbits
+ 456              		.align	1
+ 457              		.global	BSP_LED_On
+ 458              		.syntax unified
+ 459              		.thumb
+ 460              		.thumb_func
+ 462              	BSP_LED_On:
+ 463              	.LVL21:
+ 464              	.LFB242:
+ 214:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_SET); 
+ 465              		.loc 1 214 1 is_stmt 1 view -0
+ 466              		.cfi_startproc
+ 467              		@ args = 0, pretend = 0, frame = 0
+ 468              		@ frame_needed = 0, uses_anonymous_args = 0
+ 214:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_SET); 
+ 469              		.loc 1 214 1 is_stmt 0 view .LVU103
+ 470 0000 08B5     		push	{r3, lr}
+ 471              	.LCFI14:
+ 472              		.cfi_def_cfa_offset 8
+ 473              		.cfi_offset 3, -8
+ 474              		.cfi_offset 14, -4
+ 215:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 475              		.loc 1 215 3 is_stmt 1 view .LVU104
+ 476 0002 0122     		movs	r2, #1
+ 477 0004 2021     		movs	r1, #32
+ 478 0006 034B     		ldr	r3, .L32
+ 479 0008 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 480              	.LVL22:
+ 215:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ARM GAS  /tmp/ccCyluGC.s 			page 23
+
+
+ 481              		.loc 1 215 3 is_stmt 0 view .LVU105
+ 482 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 483              	.LVL23:
+ 216:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 484              		.loc 1 216 1 view .LVU106
+ 485 0010 08BD     		pop	{r3, pc}
+ 486              	.L33:
+ 487 0012 00BF     		.align	2
+ 488              	.L32:
+ 489 0014 00000000 		.word	GPIO_PORT
+ 490              		.cfi_endproc
+ 491              	.LFE242:
+ 493              		.section	.text.BSP_LED_Off,"ax",%progbits
+ 494              		.align	1
+ 495              		.global	BSP_LED_Off
+ 496              		.syntax unified
+ 497              		.thumb
+ 498              		.thumb_func
+ 500              	BSP_LED_Off:
+ 501              	.LVL24:
+ 502              	.LFB243:
+ 225:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET); 
+ 503              		.loc 1 225 1 is_stmt 1 view -0
+ 504              		.cfi_startproc
+ 505              		@ args = 0, pretend = 0, frame = 0
+ 506              		@ frame_needed = 0, uses_anonymous_args = 0
+ 225:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET); 
+ 507              		.loc 1 225 1 is_stmt 0 view .LVU108
+ 508 0000 08B5     		push	{r3, lr}
+ 509              	.LCFI15:
+ 510              		.cfi_def_cfa_offset 8
+ 511              		.cfi_offset 3, -8
+ 512              		.cfi_offset 14, -4
+ 226:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 513              		.loc 1 226 3 is_stmt 1 view .LVU109
+ 514 0002 0022     		movs	r2, #0
+ 515 0004 2021     		movs	r1, #32
+ 516 0006 034B     		ldr	r3, .L36
+ 517 0008 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 518              	.LVL25:
+ 226:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 519              		.loc 1 226 3 is_stmt 0 view .LVU110
+ 520 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 521              	.LVL26:
+ 227:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 522              		.loc 1 227 1 view .LVU111
+ 523 0010 08BD     		pop	{r3, pc}
+ 524              	.L37:
+ 525 0012 00BF     		.align	2
+ 526              	.L36:
+ 527 0014 00000000 		.word	GPIO_PORT
+ 528              		.cfi_endproc
+ 529              	.LFE243:
+ 531              		.section	.text.BSP_LED_Toggle,"ax",%progbits
+ 532              		.align	1
+ 533              		.global	BSP_LED_Toggle
+ 534              		.syntax unified
+ARM GAS  /tmp/ccCyluGC.s 			page 24
+
+
+ 535              		.thumb
+ 536              		.thumb_func
+ 538              	BSP_LED_Toggle:
+ 539              	.LVL27:
+ 540              	.LFB244:
+ 236:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_TogglePin(GPIO_PORT[Led], GPIO_PIN[Led]);
+ 541              		.loc 1 236 1 is_stmt 1 view -0
+ 542              		.cfi_startproc
+ 543              		@ args = 0, pretend = 0, frame = 0
+ 544              		@ frame_needed = 0, uses_anonymous_args = 0
+ 236:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_TogglePin(GPIO_PORT[Led], GPIO_PIN[Led]);
+ 545              		.loc 1 236 1 is_stmt 0 view .LVU113
+ 546 0000 08B5     		push	{r3, lr}
+ 547              	.LCFI16:
+ 548              		.cfi_def_cfa_offset 8
+ 549              		.cfi_offset 3, -8
+ 550              		.cfi_offset 14, -4
+ 237:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 551              		.loc 1 237 3 is_stmt 1 view .LVU114
+ 552 0002 2021     		movs	r1, #32
+ 553 0004 024B     		ldr	r3, .L40
+ 554 0006 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 555              	.LVL28:
+ 237:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 556              		.loc 1 237 3 is_stmt 0 view .LVU115
+ 557 000a FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 558              	.LVL29:
+ 238:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 559              		.loc 1 238 1 view .LVU116
+ 560 000e 08BD     		pop	{r3, pc}
+ 561              	.L41:
+ 562              		.align	2
+ 563              	.L40:
+ 564 0010 00000000 		.word	GPIO_PORT
+ 565              		.cfi_endproc
+ 566              	.LFE244:
+ 568              		.section	.text.BSP_PB_Init,"ax",%progbits
+ 569              		.align	1
+ 570              		.global	BSP_PB_Init
+ 571              		.syntax unified
+ 572              		.thumb
+ 573              		.thumb_func
+ 575              	BSP_PB_Init:
+ 576              	.LVL30:
+ 577              	.LFB245:
+ 251:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef GPIO_InitStruct;
+ 578              		.loc 1 251 1 is_stmt 1 view -0
+ 579              		.cfi_startproc
+ 580              		@ args = 0, pretend = 0, frame = 24
+ 581              		@ frame_needed = 0, uses_anonymous_args = 0
+ 251:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef GPIO_InitStruct;
+ 582              		.loc 1 251 1 is_stmt 0 view .LVU118
+ 583 0000 30B5     		push	{r4, r5, lr}
+ 584              	.LCFI17:
+ 585              		.cfi_def_cfa_offset 12
+ 586              		.cfi_offset 4, -12
+ 587              		.cfi_offset 5, -8
+ARM GAS  /tmp/ccCyluGC.s 			page 25
+
+
+ 588              		.cfi_offset 14, -4
+ 589 0002 87B0     		sub	sp, sp, #28
+ 590              	.LCFI18:
+ 591              		.cfi_def_cfa_offset 40
+ 592 0004 0546     		mov	r5, r0
+ 252:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 593              		.loc 1 252 3 is_stmt 1 view .LVU119
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 594              		.loc 1 255 3 view .LVU120
+ 595              	.LBB5:
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 596              		.loc 1 255 3 view .LVU121
+ 597 0006 0023     		movs	r3, #0
+ 598 0008 0093     		str	r3, [sp]
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 599              		.loc 1 255 3 view .LVU122
+ 600 000a 1A4B     		ldr	r3, .L48
+ 601 000c 1A6B     		ldr	r2, [r3, #48]
+ 602 000e 42F00402 		orr	r2, r2, #4
+ 603 0012 1A63     		str	r2, [r3, #48]
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 604              		.loc 1 255 3 view .LVU123
+ 605 0014 1B6B     		ldr	r3, [r3, #48]
+ 606 0016 03F00403 		and	r3, r3, #4
+ 607 001a 0093     		str	r3, [sp]
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 608              		.loc 1 255 3 view .LVU124
+ 609 001c 009B     		ldr	r3, [sp]
+ 610              	.LBE5:
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 611              		.loc 1 255 3 view .LVU125
+ 257:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 612              		.loc 1 257 3 view .LVU126
+ 257:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 613              		.loc 1 257 5 is_stmt 0 view .LVU127
+ 614 001e 0C46     		mov	r4, r1
+ 615 0020 19B1     		cbz	r1, .L46
+ 616              	.LVL31:
+ 617              	.L43:
+ 267:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 618              		.loc 1 267 3 is_stmt 1 view .LVU128
+ 267:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 619              		.loc 1 267 5 is_stmt 0 view .LVU129
+ 620 0022 012C     		cmp	r4, #1
+ 621 0024 0FD0     		beq	.L47
+ 622              	.L42:
+ 279:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 623              		.loc 1 279 1 view .LVU130
+ 624 0026 07B0     		add	sp, sp, #28
+ 625              	.LCFI19:
+ 626              		.cfi_remember_state
+ 627              		.cfi_def_cfa_offset 12
+ 628              		@ sp needed
+ 629 0028 30BD     		pop	{r4, r5, pc}
+ 630              	.LVL32:
+ 631              	.L46:
+ 632              	.LCFI20:
+ARM GAS  /tmp/ccCyluGC.s 			page 26
+
+
+ 633              		.cfi_restore_state
+ 260:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 634              		.loc 1 260 5 is_stmt 1 view .LVU131
+ 260:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 635              		.loc 1 260 25 is_stmt 0 view .LVU132
+ 636 002a 4FF40053 		mov	r3, #8192
+ 637 002e 0193     		str	r3, [sp, #4]
+ 261:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+ 638              		.loc 1 261 5 is_stmt 1 view .LVU133
+ 261:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+ 639              		.loc 1 261 26 is_stmt 0 view .LVU134
+ 640 0030 0291     		str	r1, [sp, #8]
+ 262:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 641              		.loc 1 262 5 is_stmt 1 view .LVU135
+ 262:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 642              		.loc 1 262 26 is_stmt 0 view .LVU136
+ 643 0032 0223     		movs	r3, #2
+ 644 0034 0393     		str	r3, [sp, #12]
+ 263:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 645              		.loc 1 263 5 is_stmt 1 view .LVU137
+ 263:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 646              		.loc 1 263 27 is_stmt 0 view .LVU138
+ 647 0036 0493     		str	r3, [sp, #16]
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 648              		.loc 1 264 5 is_stmt 1 view .LVU139
+ 649 0038 01A9     		add	r1, sp, #4
+ 650              	.LVL33:
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 651              		.loc 1 264 5 is_stmt 0 view .LVU140
+ 652 003a 0F4B     		ldr	r3, .L48+4
+ 653 003c 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 654              	.LVL34:
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 655              		.loc 1 264 5 view .LVU141
+ 656 0040 FFF7FEFF 		bl	HAL_GPIO_Init
+ 657              	.LVL35:
+ 658 0044 EDE7     		b	.L43
+ 659              	.L47:
+ 270:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 660              		.loc 1 270 5 is_stmt 1 view .LVU142
+ 270:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 661              		.loc 1 270 25 is_stmt 0 view .LVU143
+ 662 0046 4FF40053 		mov	r3, #8192
+ 663 004a 0193     		str	r3, [sp, #4]
+ 271:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING; 
+ 664              		.loc 1 271 5 is_stmt 1 view .LVU144
+ 271:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING; 
+ 665              		.loc 1 271 26 is_stmt 0 view .LVU145
+ 666 004c 0023     		movs	r3, #0
+ 667 004e 0393     		str	r3, [sp, #12]
+ 272:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 668              		.loc 1 272 5 is_stmt 1 view .LVU146
+ 272:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 669              		.loc 1 272 26 is_stmt 0 view .LVU147
+ 670 0050 4FF40413 		mov	r3, #2162688
+ 671 0054 0293     		str	r3, [sp, #8]
+ 273:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ARM GAS  /tmp/ccCyluGC.s 			page 27
+
+
+ 672              		.loc 1 273 5 is_stmt 1 view .LVU148
+ 673 0056 01A9     		add	r1, sp, #4
+ 674 0058 074B     		ldr	r3, .L48+4
+ 675 005a 53F82500 		ldr	r0, [r3, r5, lsl #2]
+ 676 005e FFF7FEFF 		bl	HAL_GPIO_Init
+ 677              	.LVL36:
+ 276:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_EnableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 678              		.loc 1 276 5 view .LVU149
+ 679 0062 0022     		movs	r2, #0
+ 680 0064 0F21     		movs	r1, #15
+ 681 0066 2820     		movs	r0, #40
+ 682 0068 FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 683              	.LVL37:
+ 277:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 684              		.loc 1 277 5 view .LVU150
+ 685 006c 2820     		movs	r0, #40
+ 686 006e FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 687              	.LVL38:
+ 279:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 688              		.loc 1 279 1 is_stmt 0 view .LVU151
+ 689 0072 D8E7     		b	.L42
+ 690              	.L49:
+ 691              		.align	2
+ 692              	.L48:
+ 693 0074 00380240 		.word	1073887232
+ 694 0078 00000000 		.word	BUTTON_PORT
+ 695              		.cfi_endproc
+ 696              	.LFE245:
+ 698              		.section	.text.BSP_PB_DeInit,"ax",%progbits
+ 699              		.align	1
+ 700              		.global	BSP_PB_DeInit
+ 701              		.syntax unified
+ 702              		.thumb
+ 703              		.thumb_func
+ 705              	BSP_PB_DeInit:
+ 706              	.LVL39:
+ 707              	.LFB246:
+ 288:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitTypeDef gpio_init_structure;
+ 708              		.loc 1 288 1 is_stmt 1 view -0
+ 709              		.cfi_startproc
+ 710              		@ args = 0, pretend = 0, frame = 24
+ 711              		@ frame_needed = 0, uses_anonymous_args = 0
+ 288:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitTypeDef gpio_init_structure;
+ 712              		.loc 1 288 1 is_stmt 0 view .LVU153
+ 713 0000 30B5     		push	{r4, r5, lr}
+ 714              	.LCFI21:
+ 715              		.cfi_def_cfa_offset 12
+ 716              		.cfi_offset 4, -12
+ 717              		.cfi_offset 5, -8
+ 718              		.cfi_offset 14, -4
+ 719 0002 87B0     		sub	sp, sp, #28
+ 720              	.LCFI22:
+ 721              		.cfi_def_cfa_offset 40
+ 722 0004 0546     		mov	r5, r0
+ 289:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 723              		.loc 1 289 5 is_stmt 1 view .LVU154
+ 291:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_DisableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ARM GAS  /tmp/ccCyluGC.s 			page 28
+
+
+ 724              		.loc 1 291 5 view .LVU155
+ 291:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_DisableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 725              		.loc 1 291 29 is_stmt 0 view .LVU156
+ 726 0006 4FF40054 		mov	r4, #8192
+ 727 000a 0194     		str	r4, [sp, #4]
+ 292:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_DeInit(BUTTON_PORT[Button], gpio_init_structure.Pin);
+ 728              		.loc 1 292 5 is_stmt 1 view .LVU157
+ 729 000c 2820     		movs	r0, #40
+ 730              	.LVL40:
+ 292:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_DeInit(BUTTON_PORT[Button], gpio_init_structure.Pin);
+ 731              		.loc 1 292 5 is_stmt 0 view .LVU158
+ 732 000e FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 733              	.LVL41:
+ 293:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 734              		.loc 1 293 5 is_stmt 1 view .LVU159
+ 735 0012 2146     		mov	r1, r4
+ 736 0014 034B     		ldr	r3, .L52
+ 737 0016 53F82500 		ldr	r0, [r3, r5, lsl #2]
+ 738 001a FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 739              	.LVL42:
+ 294:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 740              		.loc 1 294 1 is_stmt 0 view .LVU160
+ 741 001e 07B0     		add	sp, sp, #28
+ 742              	.LCFI23:
+ 743              		.cfi_def_cfa_offset 12
+ 744              		@ sp needed
+ 745 0020 30BD     		pop	{r4, r5, pc}
+ 746              	.LVL43:
+ 747              	.L53:
+ 294:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 748              		.loc 1 294 1 view .LVU161
+ 749 0022 00BF     		.align	2
+ 750              	.L52:
+ 751 0024 00000000 		.word	BUTTON_PORT
+ 752              		.cfi_endproc
+ 753              	.LFE246:
+ 755              		.section	.text.BSP_PB_GetState,"ax",%progbits
+ 756              		.align	1
+ 757              		.global	BSP_PB_GetState
+ 758              		.syntax unified
+ 759              		.thumb
+ 760              		.thumb_func
+ 762              	BSP_PB_GetState:
+ 763              	.LVL44:
+ 764              	.LFB247:
+ 303:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return HAL_GPIO_ReadPin(BUTTON_PORT[Button], BUTTON_PIN[Button]);
+ 765              		.loc 1 303 1 is_stmt 1 view -0
+ 766              		.cfi_startproc
+ 767              		@ args = 0, pretend = 0, frame = 0
+ 768              		@ frame_needed = 0, uses_anonymous_args = 0
+ 303:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return HAL_GPIO_ReadPin(BUTTON_PORT[Button], BUTTON_PIN[Button]);
+ 769              		.loc 1 303 1 is_stmt 0 view .LVU163
+ 770 0000 08B5     		push	{r3, lr}
+ 771              	.LCFI24:
+ 772              		.cfi_def_cfa_offset 8
+ 773              		.cfi_offset 3, -8
+ 774              		.cfi_offset 14, -4
+ARM GAS  /tmp/ccCyluGC.s 			page 29
+
+
+ 304:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 775              		.loc 1 304 3 is_stmt 1 view .LVU164
+ 304:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 776              		.loc 1 304 10 is_stmt 0 view .LVU165
+ 777 0002 4FF40051 		mov	r1, #8192
+ 778 0006 034B     		ldr	r3, .L56
+ 779 0008 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 780              	.LVL45:
+ 304:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 781              		.loc 1 304 10 view .LVU166
+ 782 000c FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 783              	.LVL46:
+ 305:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 784              		.loc 1 305 1 view .LVU167
+ 785 0010 08BD     		pop	{r3, pc}
+ 786              	.L57:
+ 787 0012 00BF     		.align	2
+ 788              	.L56:
+ 789 0014 00000000 		.word	BUTTON_PORT
+ 790              		.cfi_endproc
+ 791              	.LFE247:
+ 793              		.section	.text.BSP_JOY_Init,"ax",%progbits
+ 794              		.align	1
+ 795              		.global	BSP_JOY_Init
+ 796              		.syntax unified
+ 797              		.thumb
+ 798              		.thumb_func
+ 800              	BSP_JOY_Init:
+ 801              	.LFB252:
+ 729:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 730:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /******************************* LINK JOYSTICK ********************************/
+ 731:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 732:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 733:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Configures joystick available on adafruit 1.8" TFT shield 
+ 734:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *         managed through ADC to detect motion.
+ 735:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @retval Joystickstatus (0=> success, 1=> fail) 
+ 736:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 737:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint8_t BSP_JOY_Init(void)
+ 738:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 802              		.loc 1 738 1 is_stmt 1 view -0
+ 803              		.cfi_startproc
+ 804              		@ args = 0, pretend = 0, frame = 0
+ 805              		@ frame_needed = 0, uses_anonymous_args = 0
+ 806 0000 08B5     		push	{r3, lr}
+ 807              	.LCFI25:
+ 808              		.cfi_def_cfa_offset 8
+ 809              		.cfi_offset 3, -8
+ 810              		.cfi_offset 14, -4
+ 739:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   uint8_t status = HAL_ERROR;
+ 811              		.loc 1 739 3 view .LVU169
+ 812              	.LVL47:
+ 740:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****    
+ 741:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ADCx_Init();
+ 813              		.loc 1 741 3 view .LVU170
+ 814 0002 FFF7FEFF 		bl	ADCx_Init
+ 815              	.LVL48:
+ 742:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****    
+ARM GAS  /tmp/ccCyluGC.s 			page 30
+
+
+ 743:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Select the ADC Channel to be converted */
+ 744:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   sConfig.Channel = NUCLEO_ADCx_CHANNEL;
+ 816              		.loc 1 744 3 view .LVU171
+ 817              		.loc 1 744 19 is_stmt 0 view .LVU172
+ 818 0006 0549     		ldr	r1, .L60
+ 819 0008 0823     		movs	r3, #8
+ 820 000a 0B60     		str	r3, [r1]
+ 745:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
+ 821              		.loc 1 745 3 is_stmt 1 view .LVU173
+ 822              		.loc 1 745 24 is_stmt 0 view .LVU174
+ 823 000c 0023     		movs	r3, #0
+ 824 000e 8B60     		str	r3, [r1, #8]
+ 746:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   sConfig.Rank = 1;
+ 825              		.loc 1 746 3 is_stmt 1 view .LVU175
+ 826              		.loc 1 746 16 is_stmt 0 view .LVU176
+ 827 0010 0123     		movs	r3, #1
+ 828 0012 4B60     		str	r3, [r1, #4]
+ 747:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   status = HAL_ADC_ConfigChannel(&hnucleo_Adc, &sConfig);
+ 829              		.loc 1 747 3 is_stmt 1 view .LVU177
+ 830              		.loc 1 747 12 is_stmt 0 view .LVU178
+ 831 0014 0248     		ldr	r0, .L60+4
+ 832 0016 FFF7FEFF 		bl	HAL_ADC_ConfigChannel
+ 833              	.LVL49:
+ 748:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 749:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Return Joystick initialization status */
+ 750:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return status;
+ 834              		.loc 1 750 3 is_stmt 1 view .LVU179
+ 751:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 835              		.loc 1 751 1 is_stmt 0 view .LVU180
+ 836 001a 08BD     		pop	{r3, pc}
+ 837              	.L61:
+ 838              		.align	2
+ 839              	.L60:
+ 840 001c 00000000 		.word	sConfig
+ 841 0020 00000000 		.word	hnucleo_Adc
+ 842              		.cfi_endproc
+ 843              	.LFE252:
+ 845              		.section	.text.BSP_JOY_DeInit,"ax",%progbits
+ 846              		.align	1
+ 847              		.global	BSP_JOY_DeInit
+ 848              		.syntax unified
+ 849              		.thumb
+ 850              		.thumb_func
+ 852              	BSP_JOY_DeInit:
+ 853              	.LFB253:
+ 752:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 753:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 754:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  DeInit joystick GPIOs.
+ 755:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @note   JOY DeInit does not disable the Mfx, just set the Mfx pins in Off mode.
+ 756:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 757:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_JOY_DeInit(void)
+ 758:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 854              		.loc 1 758 1 is_stmt 1 view -0
+ 855              		.cfi_startproc
+ 856              		@ args = 0, pretend = 0, frame = 0
+ 857              		@ frame_needed = 0, uses_anonymous_args = 0
+ 858 0000 08B5     		push	{r3, lr}
+ARM GAS  /tmp/ccCyluGC.s 			page 31
+
+
+ 859              	.LCFI26:
+ 860              		.cfi_def_cfa_offset 8
+ 861              		.cfi_offset 3, -8
+ 862              		.cfi_offset 14, -4
+ 759:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ADCx_DeInit();
+ 863              		.loc 1 759 3 view .LVU182
+ 864 0002 FFF7FEFF 		bl	ADCx_DeInit
+ 865              	.LVL50:
+ 760:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 866              		.loc 1 760 1 is_stmt 0 view .LVU183
+ 867 0006 08BD     		pop	{r3, pc}
+ 868              		.cfi_endproc
+ 869              	.LFE253:
+ 871              		.section	.text.BSP_JOY_GetState,"ax",%progbits
+ 872              		.align	1
+ 873              		.global	BSP_JOY_GetState
+ 874              		.syntax unified
+ 875              		.thumb
+ 876              		.thumb_func
+ 878              	BSP_JOY_GetState:
+ 879              	.LFB254:
+ 761:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 762:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 763:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Returns the Joystick key pressed.
+ 764:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @note   To know which Joystick key is pressed we need to detect the voltage
+ 765:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *         level on each key output
+ 766:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *           - None  : 3.3 V / 4095
+ 767:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *           - SEL   : 1.055 V / 1308
+ 768:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *           - DOWN  : 0.71 V / 88
+ 769:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *           - LEFT  : 3.0 V / 3720 
+ 770:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *           - RIGHT : 0.595 V / 737
+ 771:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *           - UP    : 1.65 V / 2046
+ 772:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @retval JOYState_TypeDef: Code of the Joystick key pressed.
+ 773:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 774:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** JOYState_TypeDef BSP_JOY_GetState(void)
+ 775:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 880              		.loc 1 775 1 is_stmt 1 view -0
+ 881              		.cfi_startproc
+ 882              		@ args = 0, pretend = 0, frame = 0
+ 883              		@ frame_needed = 0, uses_anonymous_args = 0
+ 884 0000 10B5     		push	{r4, lr}
+ 885              	.LCFI27:
+ 886              		.cfi_def_cfa_offset 8
+ 887              		.cfi_offset 4, -8
+ 888              		.cfi_offset 14, -4
+ 776:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   JOYState_TypeDef state;
+ 889              		.loc 1 776 3 view .LVU185
+ 777:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   uint16_t  keyconvertedvalue = 0;
+ 890              		.loc 1 777 3 view .LVU186
+ 891              	.LVL51:
+ 778:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 779:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Start the conversion process */
+ 780:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_ADC_Start(&hnucleo_Adc);
+ 892              		.loc 1 780 3 view .LVU187
+ 893 0002 1E4C     		ldr	r4, .L76
+ 894 0004 2046     		mov	r0, r4
+ 895 0006 FFF7FEFF 		bl	HAL_ADC_Start
+ARM GAS  /tmp/ccCyluGC.s 			page 32
+
+
+ 896              	.LVL52:
+ 781:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 782:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Wait for the end of conversion */
+ 783:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_ADC_PollForConversion(&hnucleo_Adc, 10);
+ 897              		.loc 1 783 3 view .LVU188
+ 898 000a 0A21     		movs	r1, #10
+ 899 000c 2046     		mov	r0, r4
+ 900 000e FFF7FEFF 		bl	HAL_ADC_PollForConversion
+ 901              	.LVL53:
+ 784:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 785:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Check if the continuous conversion of regular channel is finished */
+ 786:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(((HAL_ADC_GetState(&hnucleo_Adc) & HAL_ADC_STATE_EOC_REG) == HAL_ADC_STATE_EOC_REG))
+ 902              		.loc 1 786 3 view .LVU189
+ 903              		.loc 1 786 8 is_stmt 0 view .LVU190
+ 904 0012 2046     		mov	r0, r4
+ 905 0014 FFF7FEFF 		bl	HAL_ADC_GetState
+ 906              	.LVL54:
+ 907              		.loc 1 786 5 discriminator 1 view .LVU191
+ 908 0018 10F4007F 		tst	r0, #512
+ 909 001c 16D1     		bne	.L75
+ 777:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 910              		.loc 1 777 13 view .LVU192
+ 911 001e 0020     		movs	r0, #0
+ 912              	.LVL55:
+ 913              	.L65:
+ 787:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 788:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Get the converted value of regular channel */
+ 789:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     keyconvertedvalue = HAL_ADC_GetValue(&hnucleo_Adc);
+ 790:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 791:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 792:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if((keyconvertedvalue > 2010) && (keyconvertedvalue < 2090))
+ 793:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 794:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     state = JOY_UP;
+ 795:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 796:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   else if((keyconvertedvalue > 680) && (keyconvertedvalue < 780))
+ 914              		.loc 1 796 8 is_stmt 1 view .LVU193
+ 915              		.loc 1 796 37 is_stmt 0 view .LVU194
+ 916 0020 A0F2A923 		subw	r3, r0, #681
+ 917 0024 9BB2     		uxth	r3, r3
+ 918              		.loc 1 796 10 view .LVU195
+ 919 0026 622B     		cmp	r3, #98
+ 920 0028 1BD9     		bls	.L70
+ 797:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 798:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     state = JOY_RIGHT;
+ 799:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 800:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   else if((keyconvertedvalue > 1270) && (keyconvertedvalue < 1350))
+ 921              		.loc 1 800 8 is_stmt 1 view .LVU196
+ 922              		.loc 1 800 38 is_stmt 0 view .LVU197
+ 923 002a A0F2F743 		subw	r3, r0, #1271
+ 924 002e 9BB2     		uxth	r3, r3
+ 925              		.loc 1 800 10 view .LVU198
+ 926 0030 4E2B     		cmp	r3, #78
+ 927 0032 1CD9     		bls	.L71
+ 801:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 802:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     state = JOY_SEL;
+ 803:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 804:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   else if((keyconvertedvalue > 50) && (keyconvertedvalue < 130))
+ARM GAS  /tmp/ccCyluGC.s 			page 33
+
+
+ 928              		.loc 1 804 8 is_stmt 1 view .LVU199
+ 929              		.loc 1 804 36 is_stmt 0 view .LVU200
+ 930 0034 A0F13303 		sub	r3, r0, #51
+ 931 0038 9BB2     		uxth	r3, r3
+ 932              		.loc 1 804 10 view .LVU201
+ 933 003a 4E2B     		cmp	r3, #78
+ 934 003c 19D9     		bls	.L72
+ 805:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 806:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     state = JOY_DOWN;
+ 807:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 808:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   else if((keyconvertedvalue > 3680) && (keyconvertedvalue < 3760))
+ 935              		.loc 1 808 8 is_stmt 1 view .LVU202
+ 936              		.loc 1 808 38 is_stmt 0 view .LVU203
+ 937 003e A0F66160 		subw	r0, r0, #3681
+ 938 0042 80B2     		uxth	r0, r0
+ 939              		.loc 1 808 10 view .LVU204
+ 940 0044 4E28     		cmp	r0, #78
+ 941 0046 16D8     		bhi	.L73
+ 809:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 810:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     state = JOY_LEFT;
+ 942              		.loc 1 810 11 view .LVU205
+ 943 0048 0324     		movs	r4, #3
+ 944 004a 0BE0     		b	.L66
+ 945              	.LVL56:
+ 946              	.L75:
+ 789:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 947              		.loc 1 789 5 is_stmt 1 view .LVU206
+ 789:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 948              		.loc 1 789 25 is_stmt 0 view .LVU207
+ 949 004c 2046     		mov	r0, r4
+ 950 004e FFF7FEFF 		bl	HAL_ADC_GetValue
+ 951              	.LVL57:
+ 789:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 952              		.loc 1 789 23 discriminator 1 view .LVU208
+ 953 0052 80B2     		uxth	r0, r0
+ 954              	.LVL58:
+ 792:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 955              		.loc 1 792 3 is_stmt 1 view .LVU209
+ 792:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 956              		.loc 1 792 33 is_stmt 0 view .LVU210
+ 957 0054 A0F2DB73 		subw	r3, r0, #2011
+ 958 0058 9BB2     		uxth	r3, r3
+ 792:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 959              		.loc 1 792 5 view .LVU211
+ 960 005a 4E2B     		cmp	r3, #78
+ 961 005c E0D8     		bhi	.L65
+ 794:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 962              		.loc 1 794 11 view .LVU212
+ 963 005e 0524     		movs	r4, #5
+ 964 0060 00E0     		b	.L66
+ 965              	.LVL59:
+ 966              	.L70:
+ 798:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 967              		.loc 1 798 11 view .LVU213
+ 968 0062 0424     		movs	r4, #4
+ 969              	.L66:
+ 811:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ARM GAS  /tmp/ccCyluGC.s 			page 34
+
+
+ 812:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   else
+ 813:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 814:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     state = JOY_NONE;
+ 815:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 816:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 817:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Loop while a key is pressed */
+ 818:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(state != JOY_NONE)
+ 819:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   { 
+ 820:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     keyconvertedvalue = HAL_ADC_GetValue(&hnucleo_Adc);  
+ 970              		.loc 1 820 5 is_stmt 1 view .LVU214
+ 971              		.loc 1 820 25 is_stmt 0 view .LVU215
+ 972 0064 0548     		ldr	r0, .L76
+ 973 0066 FFF7FEFF 		bl	HAL_ADC_GetValue
+ 974              	.LVL60:
+ 975              	.L67:
+ 821:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 822:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Return the code of the Joystick key pressed */
+ 823:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return state;
+ 976              		.loc 1 823 3 is_stmt 1 view .LVU216
+ 824:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 977              		.loc 1 824 1 is_stmt 0 view .LVU217
+ 978 006a 2046     		mov	r0, r4
+ 979 006c 10BD     		pop	{r4, pc}
+ 980              	.L71:
+ 802:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 981              		.loc 1 802 11 view .LVU218
+ 982 006e 0124     		movs	r4, #1
+ 983 0070 F8E7     		b	.L66
+ 984              	.L72:
+ 806:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 985              		.loc 1 806 11 view .LVU219
+ 986 0072 0224     		movs	r4, #2
+ 987 0074 F6E7     		b	.L66
+ 988              	.L73:
+ 814:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 989              		.loc 1 814 11 view .LVU220
+ 990 0076 0024     		movs	r4, #0
+ 991 0078 F7E7     		b	.L67
+ 992              	.L77:
+ 993 007a 00BF     		.align	2
+ 994              	.L76:
+ 995 007c 00000000 		.word	hnucleo_Adc
+ 996              		.cfi_endproc
+ 997              	.LFE254:
+ 999              		.section	.bss.sConfig,"aw",%nobits
+ 1000              		.align	2
+ 1003              	sConfig:
+ 1004 0000 00000000 		.space	16
+ 1004      00000000 
+ 1004      00000000 
+ 1004      00000000 
+ 1005              		.section	.bss.hnucleo_Adc,"aw",%nobits
+ 1006              		.align	2
+ 1009              	hnucleo_Adc:
+ 1010 0000 00000000 		.space	72
+ 1010      00000000 
+ 1010      00000000 
+ARM GAS  /tmp/ccCyluGC.s 			page 35
+
+
+ 1010      00000000 
+ 1010      00000000 
+ 1011              		.global	BUTTON_IRQn
+ 1012              		.section	.rodata.BUTTON_IRQn,"a"
+ 1013              		.align	2
+ 1016              	BUTTON_IRQn:
+ 1017 0000 28       		.ascii	"("
+ 1018              		.global	BUTTON_PIN
+ 1019              		.section	.rodata.BUTTON_PIN,"a"
+ 1020              		.align	2
+ 1023              	BUTTON_PIN:
+ 1024 0000 0020     		.short	8192
+ 1025              		.global	BUTTON_PORT
+ 1026              		.section	.data.BUTTON_PORT,"aw"
+ 1027              		.align	2
+ 1030              	BUTTON_PORT:
+ 1031 0000 00080240 		.word	1073874944
+ 1032              		.global	GPIO_PIN
+ 1033              		.section	.rodata.GPIO_PIN,"a"
+ 1034              		.align	2
+ 1037              	GPIO_PIN:
+ 1038 0000 2000     		.short	32
+ 1039              		.global	GPIO_PORT
+ 1040              		.section	.data.GPIO_PORT,"aw"
+ 1041              		.align	2
+ 1044              	GPIO_PORT:
+ 1045 0000 00000240 		.word	1073872896
+ 1046              		.text
+ 1047              	.Letext0:
+ 1048              		.file 2 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 1049              		.file 3 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 1050              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 1051              		.file 5 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h"
+ 1052              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 1053              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 1054              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 1055              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_adc.h"
+ 1056              		.file 10 "Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.h"
+ 1057              		.file 11 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h"
+ARM GAS  /tmp/ccCyluGC.s 			page 36
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32f4xx_nucleo.c
+     /tmp/ccCyluGC.s:21     .text.ADCx_MspInit:00000000 $t
+     /tmp/ccCyluGC.s:26     .text.ADCx_MspInit:00000000 ADCx_MspInit
+     /tmp/ccCyluGC.s:105    .text.ADCx_MspInit:00000048 $d
+     /tmp/ccCyluGC.s:111    .text.ADCx_MspDeInit:00000000 $t
+     /tmp/ccCyluGC.s:116    .text.ADCx_MspDeInit:00000000 ADCx_MspDeInit
+     /tmp/ccCyluGC.s:156    .text.ADCx_MspDeInit:0000001c $d
+     /tmp/ccCyluGC.s:162    .text.ADCx_Init:00000000 $t
+     /tmp/ccCyluGC.s:167    .text.ADCx_Init:00000000 ADCx_Init
+     /tmp/ccCyluGC.s:236    .text.ADCx_Init:0000003c $d
+     /tmp/ccCyluGC.s:1009   .bss.hnucleo_Adc:00000000 hnucleo_Adc
+     /tmp/ccCyluGC.s:242    .text.ADCx_DeInit:00000000 $t
+     /tmp/ccCyluGC.s:247    .text.ADCx_DeInit:00000000 ADCx_DeInit
+     /tmp/ccCyluGC.s:276    .text.ADCx_DeInit:00000018 $d
+     /tmp/ccCyluGC.s:282    .text.BSP_GetVersion:00000000 $t
+     /tmp/ccCyluGC.s:288    .text.BSP_GetVersion:00000000 BSP_GetVersion
+     /tmp/ccCyluGC.s:302    .text.BSP_GetVersion:00000004 $d
+     /tmp/ccCyluGC.s:307    .text.BSP_LED_Init:00000000 $t
+     /tmp/ccCyluGC.s:313    .text.BSP_LED_Init:00000000 BSP_LED_Init
+     /tmp/ccCyluGC.s:392    .text.BSP_LED_Init:00000048 $d
+     /tmp/ccCyluGC.s:1044   .data.GPIO_PORT:00000000 GPIO_PORT
+     /tmp/ccCyluGC.s:398    .text.BSP_LED_DeInit:00000000 $t
+     /tmp/ccCyluGC.s:404    .text.BSP_LED_DeInit:00000000 BSP_LED_DeInit
+     /tmp/ccCyluGC.s:451    .text.BSP_LED_DeInit:00000024 $d
+     /tmp/ccCyluGC.s:456    .text.BSP_LED_On:00000000 $t
+     /tmp/ccCyluGC.s:462    .text.BSP_LED_On:00000000 BSP_LED_On
+     /tmp/ccCyluGC.s:489    .text.BSP_LED_On:00000014 $d
+     /tmp/ccCyluGC.s:494    .text.BSP_LED_Off:00000000 $t
+     /tmp/ccCyluGC.s:500    .text.BSP_LED_Off:00000000 BSP_LED_Off
+     /tmp/ccCyluGC.s:527    .text.BSP_LED_Off:00000014 $d
+     /tmp/ccCyluGC.s:532    .text.BSP_LED_Toggle:00000000 $t
+     /tmp/ccCyluGC.s:538    .text.BSP_LED_Toggle:00000000 BSP_LED_Toggle
+     /tmp/ccCyluGC.s:564    .text.BSP_LED_Toggle:00000010 $d
+     /tmp/ccCyluGC.s:569    .text.BSP_PB_Init:00000000 $t
+     /tmp/ccCyluGC.s:575    .text.BSP_PB_Init:00000000 BSP_PB_Init
+     /tmp/ccCyluGC.s:693    .text.BSP_PB_Init:00000074 $d
+     /tmp/ccCyluGC.s:1030   .data.BUTTON_PORT:00000000 BUTTON_PORT
+     /tmp/ccCyluGC.s:699    .text.BSP_PB_DeInit:00000000 $t
+     /tmp/ccCyluGC.s:705    .text.BSP_PB_DeInit:00000000 BSP_PB_DeInit
+     /tmp/ccCyluGC.s:751    .text.BSP_PB_DeInit:00000024 $d
+     /tmp/ccCyluGC.s:756    .text.BSP_PB_GetState:00000000 $t
+     /tmp/ccCyluGC.s:762    .text.BSP_PB_GetState:00000000 BSP_PB_GetState
+     /tmp/ccCyluGC.s:789    .text.BSP_PB_GetState:00000014 $d
+     /tmp/ccCyluGC.s:794    .text.BSP_JOY_Init:00000000 $t
+     /tmp/ccCyluGC.s:800    .text.BSP_JOY_Init:00000000 BSP_JOY_Init
+     /tmp/ccCyluGC.s:840    .text.BSP_JOY_Init:0000001c $d
+     /tmp/ccCyluGC.s:1003   .bss.sConfig:00000000 sConfig
+     /tmp/ccCyluGC.s:846    .text.BSP_JOY_DeInit:00000000 $t
+     /tmp/ccCyluGC.s:852    .text.BSP_JOY_DeInit:00000000 BSP_JOY_DeInit
+     /tmp/ccCyluGC.s:872    .text.BSP_JOY_GetState:00000000 $t
+     /tmp/ccCyluGC.s:878    .text.BSP_JOY_GetState:00000000 BSP_JOY_GetState
+     /tmp/ccCyluGC.s:995    .text.BSP_JOY_GetState:0000007c $d
+     /tmp/ccCyluGC.s:1000   .bss.sConfig:00000000 $d
+     /tmp/ccCyluGC.s:1006   .bss.hnucleo_Adc:00000000 $d
+     /tmp/ccCyluGC.s:1016   .rodata.BUTTON_IRQn:00000000 BUTTON_IRQn
+     /tmp/ccCyluGC.s:1013   .rodata.BUTTON_IRQn:00000000 $d
+ARM GAS  /tmp/ccCyluGC.s 			page 37
+
+
+     /tmp/ccCyluGC.s:1023   .rodata.BUTTON_PIN:00000000 BUTTON_PIN
+     /tmp/ccCyluGC.s:1020   .rodata.BUTTON_PIN:00000000 $d
+     /tmp/ccCyluGC.s:1027   .data.BUTTON_PORT:00000000 $d
+     /tmp/ccCyluGC.s:1037   .rodata.GPIO_PIN:00000000 GPIO_PIN
+     /tmp/ccCyluGC.s:1034   .rodata.GPIO_PIN:00000000 $d
+     /tmp/ccCyluGC.s:1041   .data.GPIO_PORT:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_Init
+HAL_GPIO_DeInit
+HAL_ADC_GetState
+HAL_ADC_Init
+HAL_ADC_DeInit
+HAL_GPIO_WritePin
+HAL_GPIO_TogglePin
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+HAL_NVIC_DisableIRQ
+HAL_GPIO_ReadPin
+HAL_ADC_ConfigChannel
+HAL_ADC_Start
+HAL_ADC_PollForConversion
+HAL_ADC_GetValue
