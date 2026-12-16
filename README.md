@@ -16,8 +16,8 @@
 ### base2
 
 <img width="3239" height="2682" alt="image02" src="https://github.com/user-attachments/assets/6dbe80b1-7516-4f8f-ae9b-dbaa48daa3d6" />
+<<<<<<< HEAD
 
 
 ### base 3
-
 
