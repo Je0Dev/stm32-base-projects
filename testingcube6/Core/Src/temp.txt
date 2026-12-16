@@ -1,0 +1,1149 @@
+/* USER CODE BEGIN 0 */
+/* ==================== HARDWARE OUTPUT HELPERS ==================== */
+
+static void Relay_Set(uint8_t on) {
+  sys.relay_state = on ? 1 : 0;
+  #if RELAY_ACTIVE_LOW
+  HAL_GPIO_WritePin(RELAY_PORT, RELAY_PIN, on ? GPIO_PIN_RESET : GPIO_PIN_SET);
+  #else
+  HAL_GPIO_WritePin(RELAY_PORT, RELAY_PIN, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
+  #endif
+}
+
+static void Relay_Toggle(void) {
+  sys.relay_off_tick = 0; // Cancel any active one-shot timer
+  Relay_Set(!sys.relay_state);
+}
+
+static void Relay_Pulse_Ms(uint32_t duration_ms) {
+  Relay_Set(1);
+  sys.relay_off_tick = HAL_GetTick() + duration_ms;
+  if (sys.relay_off_tick == 0) sys.relay_off_tick = 1;
+}
+
+static void LED_Set_Duty(uint8_t idx, uint16_t duty) {
+  if (duty > 999) duty = 999;
+  switch (idx) {
+    case 0: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, duty); break;
+    case 1: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, duty); break;
+    case 2: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, duty); break;
+    case 3: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_4, duty); break;
+    default: break;
+  }
+}
+
+static void LED_Write_Mask(uint8_t mask, uint16_t duty) {
+  for (uint8_t i = 0; i < 4; i++) {
+    LED_Set_Duty(i, (mask & (1U << i)) ? duty : 0);
+  }
+}
+
+static void LED_Blink_Ack(uint8_t count) {
+  /* Brief visual feedback when switching keypad pages or validating a PIN */
+  for (uint8_t i = 0; i < count; i++) {
+    LED_Write_Mask(0x0F, 999);
+    HAL_Delay(70);
+    LED_Write_Mask(0x00, 0);
+    HAL_Delay(70);
+  }
+}
+
+/* ==================== HARDWARE TIMER CONTROLS ==================== */
+
+static void Set_TIM7_Period(uint16_t arr) {
+  if (arr < 150)   arr = 150;     // Fastest: 15 ms
+  if (arr > 20000) arr = 20000;   // Slowest: 2000 ms
+  sys.step_period = arr;
+  __HAL_TIM_SET_AUTORELOAD(&htim7, arr);
+  /* Prevent multi-second stall if CNT already passed the new smaller ARR */
+  if (__HAL_TIM_GET_COUNTER(&htim7) >= arr) {
+    __HAL_TIM_SET_COUNTER(&htim7, 0);
+  }
+}
+
+static void Set_TIM7_Prescaler(uint16_t psc) {
+  if (psc < 899)   psc = 899;     // Max 100 kHz tick
+  if (psc > 44999) psc = 44999;   // Min 2 kHz tick
+  sys.tim7_psc = psc;
+  __HAL_TIM_SET_PRESCALER(&htim7, psc);
+  TIM7->EGR = TIM_EGR_UG;         // Apply prescaler immediately
+}
+
+static void Set_TIM3_Prescaler(uint16_t psc) {
+  sys.tim3_psc = psc;
+  __HAL_TIM_SET_PRESCALER(&htim3, psc);
+  TIM3->EGR = TIM_EGR_UG;         // Apply PWM frequency change immediately
+}
+
+static void Set_TIM7_Paused(uint8_t pause) {
+  sys.paused = pause ? 1 : 0;
+  if (sys.paused) {
+    HAL_TIM_Base_Stop_IT(&htim7);
+  } else {
+    HAL_TIM_Base_Start_IT(&htim7);
+  }
+}
+
+static void Speed_Faster(void) {
+  uint16_t next = (uint16_t)((sys.step_period * 4U) / 5U); // 20% faster
+  if (next == sys.step_period && next > 150) next -= 50;
+  Set_TIM7_Period(next);
+}
+
+static void Speed_Slower(void) {
+  uint16_t next = (uint16_t)((sys.step_period * 5U) / 4U); // 25% slower
+  if (next == sys.step_period) next += 100;
+  Set_TIM7_Period(next);
+}
+
+static void Cycle_Brightness(void) {
+  if      (sys.brightness < 250) sys.brightness = 400;
+  else if (sys.brightness < 600) sys.brightness = 750;
+  else if (sys.brightness < 900) sys.brightness = 999;
+  else                           sys.brightness = 150;
+}
+
+static void Reset_Defaults(void) {
+  sys.mode        = MODE_CHASER;
+  sys.relay_mode  = RELAY_MODE_MANUAL;
+  sys.direction   = 0;
+  sys.active_mask = 0x0F;
+  sys.fast_mask   = 0x00;
+  sys.brightness  = 800;
+  Set_TIM7_Prescaler(8999);
+  Set_TIM7_Period(1999);
+  Set_TIM3_Prescaler(89);
+  Set_TIM7_Paused(0);
+}
+
+/* ==================== LED PATTERN ENGINE ==================== */
+
+static void Advance_Pattern_Step(void) {
+  toggle_phase ^= 1;
+
+  switch (sys.mode) {
+    case MODE_MANUAL_BOOST: {
+      /* Solid LEDs stay lit; LEDs in fast_mask blink every TIM7 tick */
+      uint8_t out_mask = sys.active_mask;
+      if (!toggle_phase) {
+        out_mask &= (uint8_t)(~sys.fast_mask);
+      }
+      LED_Write_Mask(out_mask, sys.brightness);
+      break;
+    }
+
+    case MODE_CHASER: {
+      if (sys.direction == 0) {
+        anim_pos = (anim_pos + 1U) & 0x03U;
+      } else {
+        anim_pos = (anim_pos == 0U) ? 3U : (anim_pos - 1U);
+      }
+      uint8_t mask = (uint8_t)((1U << anim_pos) & sys.active_mask);
+      LED_Write_Mask(mask, sys.brightness);
+      break;
+    }
+
+    case MODE_PINGPONG: {
+      int8_t next = (int8_t)anim_pos + pingpong_dir;
+      if (next >= 3) { next = 3; pingpong_dir = -1; }
+      else if (next <= 0) { next = 0; pingpong_dir = 1; }
+      anim_pos = (uint8_t)next;
+      LED_Write_Mask((uint8_t)((1U << anim_pos) & sys.active_mask), sys.brightness);
+      break;
+    }
+
+    case MODE_BINARY: {
+      if (sys.direction == 0) binary_val = (binary_val + 1U) & 0x0FU;
+      else                    binary_val = (binary_val - 1U) & 0x0FU;
+      LED_Write_Mask(binary_val, sys.brightness);
+      break;
+    }
+
+    case MODE_ALTERNATE: {
+      uint8_t group_a = sys.active_mask & 0x05U; // LED 1 & LED 3
+      uint8_t group_b = sys.active_mask & 0x0AU; // LED 2 & LED 4
+      if (group_a == 0 || group_b == 0) {
+        /* Fallback if user only selected e.g. LED 1 & LED 4 */
+        LED_Write_Mask(toggle_phase ? sys.active_mask : 0x00, sys.brightness);
+      } else {
+        LED_Write_Mask(toggle_phase ? group_a : group_b, sys.brightness);
+      }
+      break;
+    }
+
+    case MODE_BREATHING:
+    default:
+      /* Handled smoothly in Update_LED_Engine() */
+      break;
+  }
+
+  /* Relay automatic modes tied to TIM7 */
+  if (sys.relay_mode == RELAY_MODE_SYNC_CLICK) {
+    Relay_Set(toggle_phase);
+  } else if (sys.relay_mode == RELAY_MODE_SPEED_AUTO) {
+    Relay_Set(sys.step_period <= 600);
+  }
+}
+
+static void Update_LED_Engine(void) {
+  /* Consume TIM7 interrupt tick */
+  if (tim7_step_flag) {
+    tim7_step_flag = 0;
+    Advance_Pattern_Step();
+  }
+
+  /* Smooth PWM breathing (rate scales with sys.step_period) */
+  if (sys.mode == MODE_BREATHING && !sys.paused) {
+    uint32_t now = HAL_GetTick();
+    uint32_t interval_ms = sys.step_period / 100U;
+    if (interval_ms < 5U)  interval_ms = 5U;
+    if (interval_ms > 50U) interval_ms = 50U;
+
+    if ((now - last_breath_tick) >= interval_ms) {
+      last_breath_tick = now;
+      breath_val += (breath_dir * 25);
+      if (breath_val >= (int16_t)sys.brightness) {
+        breath_val = (int16_t)sys.brightness;
+        breath_dir = -1;
+      } else if (breath_val <= 10) {
+        breath_val = 10;
+        breath_dir = 1;
+      }
+      LED_Write_Mask(sys.active_mask, (uint16_t)breath_val);
+    }
+  }
+
+  /* Check one-shot relay auto-off timer */
+  if (sys.relay_off_tick != 0 && (int32_t)(HAL_GetTick() - sys.relay_off_tick) >= 0) {
+    sys.relay_off_tick = 0;
+    Relay_Set(0);
+  }
+}
+
+/* ==================== IR COMBO & COMMAND PARSER ==================== */
+
+static void Execute_IR_Combo(uint32_t code) {
+  switch (code) {
+    /* Single digits 0..9 */
+    case 0:
+      sys.active_mask = 0x00;
+      sys.fast_mask   = 0x00;
+      LED_Write_Mask(0x00, 0);
+      break;
+    case 1:
+    case 2:
+    case 3:
+    case 4: {
+      uint8_t bit = (uint8_t)(1U << (code - 1U));
+      sys.mode = MODE_MANUAL_BOOST;
+      sys.active_mask ^= bit;
+      sys.fast_mask   &= (uint8_t)(~bit);
+      LED_Write_Mask(sys.active_mask, sys.brightness);
+      break;
+    }
+    case 5: sys.mode = MODE_CHASER;    if (!sys.active_mask) sys.active_mask = 0x0F; break;
+    case 6: sys.mode = MODE_PINGPONG;  if (!sys.active_mask) sys.active_mask = 0x0F; break;
+    case 7: sys.mode = MODE_BINARY;    break;
+    case 8: sys.mode = MODE_BREATHING; if (!sys.active_mask) sys.active_mask = 0x0F; break;
+    case 9: sys.mode = MODE_ALTERNATE; if (!sys.active_mask) sys.active_mask = 0x0F; break;
+
+    /* Multi-digit Combos */
+    case 12: // Enable LED 1 & 2, boost them, double speed
+      sys.mode         = MODE_MANUAL_BOOST;
+      sys.active_mask |= (1U << 0) | (1U << 1);
+      sys.fast_mask   |= (1U << 0) | (1U << 1);
+      Set_TIM7_Period(sys.step_period / 2U);
+      break;
+
+    case 23: // Enable LED 2 & 3, boost them, double speed
+      sys.mode         = MODE_MANUAL_BOOST;
+      sys.active_mask |= (1U << 1) | (1U << 2);
+      sys.fast_mask   |= (1U << 1) | (1U << 2);
+      Set_TIM7_Period(sys.step_period / 2U);
+      break;
+
+    case 34: // Enable LED 3 & 4, boost them, double speed
+      sys.mode         = MODE_MANUAL_BOOST;
+      sys.active_mask |= (1U << 2) | (1U << 3);
+      sys.fast_mask   |= (1U << 2) | (1U << 3);
+      Set_TIM7_Period(sys.step_period / 2U);
+      break;
+
+    case 14: // Outer LEDs 1 & 4 fast strobe
+      sys.mode        = MODE_ALTERNATE;
+      sys.active_mask = (1U << 0) | (1U << 3);
+      Set_TIM7_Period(500);
+      break;
+
+    case 123: // Fast 3-LED chaser
+      sys.mode        = MODE_CHASER;
+      sys.active_mask = 0x07;
+      Set_TIM7_Period(500);
+      break;
+
+    case 1234: // Turbo Party Mode
+      sys.mode        = MODE_PINGPONG;
+      sys.active_mask = 0x0F;
+      sys.relay_mode  = RELAY_MODE_SYNC_CLICK;
+      Set_TIM7_Period(600);
+      Set_TIM7_Paused(0);
+      break;
+
+    case 55: // Hardware 10 Hz PWM Strobe
+      Set_TIM3_Prescaler(8999);
+      break;
+
+    case 66: // Smooth 1 kHz PWM
+      Set_TIM3_Prescaler(89);
+      break;
+
+    case 77: // 3-second relay pulse
+      sys.relay_mode = RELAY_MODE_MANUAL;
+      Relay_Pulse_Ms(3000);
+      break;
+
+    case 88: // Reverse direction + invert LED mask
+      sys.direction   ^= 1U;
+      sys.active_mask  = (uint8_t)((~sys.active_mask) & 0x0FU);
+      break;
+
+    case 99: // Secret relay toggle
+      sys.relay_mode = RELAY_MODE_MANUAL;
+      Relay_Toggle();
+      break;
+
+    case 00: // Master Kill (triggered via two 0s -> handled by digit count check below)
+    default:
+      break;
+  }
+}
+
+static void Push_IR_Digit(uint8_t digit) {
+  uint32_t now = HAL_GetTick();
+  if (combo_digits > 0 && (now - combo_last_tick) < 700U) {
+    if (combo_digits < 4U) {
+      combo_buffer = (combo_buffer * 10U) + digit;
+      combo_digits++;
+    }
+  } else {
+    combo_buffer = digit;
+    combo_digits = 1;
+  }
+  combo_last_tick = now;
+}
+
+static void Flush_IR_Combo(void) {
+  if (combo_digits == 0) return;
+
+  /* Distinguish single '0' (LEDs off) from '00' (Master Kill) */
+  if (combo_buffer == 0 && combo_digits >= 2) {
+    sys.active_mask = 0x00;
+    sys.fast_mask   = 0x00;
+    sys.relay_mode  = RELAY_MODE_MANUAL;
+    Set_TIM7_Paused(1);
+    LED_Write_Mask(0x00, 0);
+    Relay_Set(0);
+  } else {
+    Execute_IR_Combo(combo_buffer);
+  }
+
+  combo_buffer = 0;
+  combo_digits = 0;
+}
+
+static void Handle_IR_Command(uint8_t cmd, uint8_t is_repeat) {
+  /* Only allow hold-to-repeat on speed UP and DOWN */
+  if (is_repeat) {
+    if (cmd == IR_CMD_UP)   Speed_Faster();
+    if (cmd == IR_CMD_DOWN) Speed_Slower();
+    return;
+  }
+
+  switch (cmd) {
+    case IR_CMD_0:     Push_IR_Digit(0); break;
+    case IR_CMD_1:     Push_IR_Digit(1); break;
+    case IR_CMD_2:     Push_IR_Digit(2); break;
+    case IR_CMD_3:     Push_IR_Digit(3); break;
+    case IR_CMD_4:     Push_IR_Digit(4); break;
+    case IR_CMD_5:     Push_IR_Digit(5); break;
+    case IR_CMD_6:     Push_IR_Digit(6); break;
+    case IR_CMD_7:     Push_IR_Digit(7); break;
+    case IR_CMD_8:     Push_IR_Digit(8); break;
+    case IR_CMD_9:     Push_IR_Digit(9); break;
+
+    case IR_CMD_UP:    Speed_Faster(); break;
+    case IR_CMD_DOWN:  Speed_Slower(); break;
+    case IR_CMD_LEFT:  sys.direction = 1; break;
+    case IR_CMD_RIGHT: sys.direction = 0; break;
+
+    case IR_CMD_OK:
+      if (combo_digits > 0) Flush_IR_Combo();
+      else                  Set_TIM7_Paused(!sys.paused);
+      break;
+
+    case IR_CMD_STAR:  Cycle_Brightness(); break;
+    case IR_CMD_HASH:  Reset_Defaults();   break;
+    default:           break;
+  }
+}
+
+static void Poll_IR_Tasks(void) {
+  if (ir_cmd_ready) {
+    ir_cmd_ready = 0;
+    Handle_IR_Command(ir_rx_cmd, 0);
+  }
+  if (ir_repeat_ready) {
+    ir_repeat_ready = 0;
+    Handle_IR_Command(ir_last_valid_cmd, 1);
+  }
+  if (combo_digits > 0 && (HAL_GetTick() - combo_last_tick) >= 700U) {
+    Flush_IR_Combo();
+  }
+}
+
+/* ==================== 4x4 MATRIX KEYPAD ENGINE ==================== */
+
+static uint8_t Keypad_Scan_Raw(void) {
+  uint8_t detected = 0;
+  for (uint8_t r = 0; r < 4; r++) {
+    HAL_GPIO_WritePin(ROW_PORTS[r], ROW_PINS[r], GPIO_PIN_RESET);
+    for (volatile uint16_t d = 0; d < 60; d++) { __NOP(); }
+
+    for (uint8_t c = 0; c < 4; c++) {
+      if (HAL_GPIO_ReadPin(COL_PORTS[c], COL_PINS[c]) == GPIO_PIN_RESET) {
+        detected = KEYMAP[r][c];
+        break;
+      }
+    }
+    HAL_GPIO_WritePin(ROW_PORTS[r], ROW_PINS[r], GPIO_PIN_SET);
+    if (detected != 0) break;
+  }
+  return detected;
+}
+
+static void Handle_Keypad_Key(uint8_t key) {
+  /* S16 switches between Page 1 (Control) and Page 2 (Timer Lab) */
+  if (key == 16) {
+    sys.keypad_page ^= 1U;
+    LED_Blink_Ack(sys.keypad_page ? 2 : 1);
+    return;
+  }
+
+  if (sys.keypad_page == 0) {
+    /* ---------- PAGE 1: LED, SPEED & RELAY CONTROL ---------- */
+    switch (key) {
+      case 1:  sys.active_mask ^= (1U << 0); LED_Write_Mask(sys.active_mask, sys.brightness); break; // S1
+      case 2:  sys.active_mask ^= (1U << 1); LED_Write_Mask(sys.active_mask, sys.brightness); break; // S2
+      case 3:  sys.active_mask ^= (1U << 2); LED_Write_Mask(sys.active_mask, sys.brightness); break; // S3
+      case 4:  sys.active_mask ^= (1U << 3); LED_Write_Mask(sys.active_mask, sys.brightness); break; // S4
+      case 5:  Speed_Faster(); break;                                                                // S5
+      case 6:  Speed_Slower(); break;                                                                // S6
+      case 7:  sys.mode = (LedMode_t)((sys.mode + 1U) % MODE_COUNT); break;                          // S7
+      case 8:  sys.direction ^= 1U; break;                                                           // S8
+      case 9:  Cycle_Brightness(); break;                                                            // S9
+      case 10: // S10: Cycle TIM3 hardware strobe frequency
+        if      (sys.tim3_psc == 89)   Set_TIM3_Prescaler(8999);  // 10 Hz strobe
+        else if (sys.tim3_psc == 8999) Set_TIM3_Prescaler(22499); // 4 Hz slow pulse
+        else                           Set_TIM3_Prescaler(89);    // 1 kHz smooth
+        break;
+      case 11: sys.relay_mode = RELAY_MODE_MANUAL; Relay_Toggle(); break;                            // S11
+      case 12: // S12: Cycle Relay Mode (Manual / Sync Click / High-Speed Auto)
+        sys.relay_mode = (RelayMode_t)((sys.relay_mode + 1U) % 3U);
+        if (sys.relay_mode == RELAY_MODE_MANUAL) Relay_Set(0);
+        break;
+      case 13: // S13: Master Kill
+        sys.active_mask = 0x00;
+        sys.fast_mask   = 0x00;
+        sys.relay_mode  = RELAY_MODE_MANUAL;
+        Set_TIM7_Paused(1);
+        LED_Write_Mask(0x00, 0);
+        Relay_Set(0);
+        break;
+      case 14: Set_TIM7_Paused(!sys.paused); break;                                                  // S14
+      case 15: Reset_Defaults(); break;                                                              // S15
+      default: break;
+    }
+  } else {
+    /* ---------- PAGE 2: DIRECT HARDWARE TIMER LAB ---------- */
+    switch (key) {
+      case 1:  Set_TIM7_Period(499);   break; // S1: 50 ms
+      case 2:  Set_TIM7_Period(1999);  break; // S2: 200 ms
+      case 3:  Set_TIM7_Period(4999);  break; // S3: 500 ms
+      case 4:  Set_TIM7_Period(9999);  break; // S4: 1000 ms
+      case 5:  Set_TIM3_Prescaler(89);    break; // S5: 1 kHz smooth PWM
+      case 6:  Set_TIM3_Prescaler(899);   break; // S6: 100 Hz PWM
+      case 7:  Set_TIM3_Prescaler(8999);  break; // S7: 10 Hz hardware strobe
+      case 8:  Set_TIM3_Prescaler(22499); break; // S8: 4 Hz hardware strobe
+      case 9:  sys.brightness = 50;  break;   // S9: 5% duty
+      case 10: sys.brightness = 250; break;   // S10: 25% duty
+      case 11: sys.brightness = 500; break;   // S11: 50% duty
+      case 12: sys.brightness = 999; break;   // S12: 100% duty
+      case 13: Set_TIM7_Paused(1); Advance_Pattern_Step(); break; // S13: Single-step TIM7
+      case 14: sys.relay_mode = RELAY_MODE_MANUAL; Relay_Pulse_Ms(3000); break; // S14: 3s relay pulse
+      case 15: Set_TIM7_Prescaler(8999); Set_TIM3_Prescaler(89); break;         // S15: Reset prescalers
+      default: break;
+    }
+  }
+}
+
+static void Poll_Keypad(void) {
+  uint32_t now = HAL_GetTick();
+  if ((now - last_scan_tick) < 25U) return;
+  last_scan_tick = now;
+
+  uint8_t current = Keypad_Scan_Raw();
+  if (current != 0 && last_key_state == 0) {
+    Handle_Keypad_Key(current);
+  }
+  last_key_state = current;
+}
+
+/* ==================== INTERRUPT CALLBACKS ==================== */
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  if (GPIO_Pin != GPIO_PIN_0) return;
+
+  uint32_t now = __HAL_TIM_GET_COUNTER(&htim2);
+  uint32_t dt  = now - ir_last_edge_us;
+  ir_last_edge_us = now;
+
+  /* 1. NEC Start pulse: ~13.5 ms between first two falling edges */
+  if (dt >= 12500U && dt <= 14800U) {
+    ir_receiving = 1;
+    ir_bit_index = 0;
+    ir_shift_reg = 0;
+    return;
+  }
+
+  /* 2. NEC Repeat pulse (button held): ~11.25 ms */
+  if (dt >= 10500U && dt < 12500U) {
+    ir_repeat_ready = 1;
+    return;
+  }
+
+  /* 3. Data bits (32 bits, LSB-first NEC order) */
+  if (ir_receiving) {
+    if (dt >= 1800U && dt <= 2700U) {
+      ir_shift_reg |= (1UL << ir_bit_index);      // Bit '1' (~2.25 ms)
+    } else if (dt < 900U || dt > 1450U) {
+      ir_receiving = 0;                           // Noise glitch -- abort frame
+      return;
+    }
+    /* Bit '0' (~1.125 ms) leaves the bit at 0 */
+
+    ir_bit_index++;
+    if (ir_bit_index >= 32U) {
+      ir_receiving = 0;
+      uint8_t cmd     = (uint8_t)((ir_shift_reg >> 16) & 0xFFU);
+      uint8_t inv_cmd = (uint8_t)((ir_shift_reg >> 24) & 0xFFU);
+
+      if ((uint8_t)(cmd ^ inv_cmd) == 0xFFU) {
+        dbg_last_ir_frame = ir_shift_reg;
+        dbg_last_ir_cmd   = cmd;
+        ir_rx_cmd         = cmd;
+        ir_last_valid_cmd = cmd;
+        ir_cmd_ready      = 1;
+      }
+    }
+  }
+}
+
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+  if (htim->Instance == TIM7) {
+    tim7_step_flag = 1;
+  }
+}/* ==================== HARDWARE OUTPUT HELPERS ==================== */
+
+static void Relay_Set(uint8_t on) {
+  sys.relay_state = on ? 1 : 0;
+  #if RELAY_ACTIVE_LOW
+  HAL_GPIO_WritePin(RELAY_PORT, RELAY_PIN, on ? GPIO_PIN_RESET : GPIO_PIN_SET);
+  #else
+  HAL_GPIO_WritePin(RELAY_PORT, RELAY_PIN, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
+  #endif
+}
+
+static void Relay_Toggle(void) {
+  sys.relay_off_tick = 0; // Cancel any active one-shot timer
+  Relay_Set(!sys.relay_state);
+}
+
+static void Relay_Pulse_Ms(uint32_t duration_ms) {
+  Relay_Set(1);
+  sys.relay_off_tick = HAL_GetTick() + duration_ms;
+  if (sys.relay_off_tick == 0) sys.relay_off_tick = 1;
+}
+
+static void LED_Set_Duty(uint8_t idx, uint16_t duty) {
+  if (duty > 999) duty = 999;
+  switch (idx) {
+    case 0: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, duty); break;
+    case 1: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, duty); break;
+    case 2: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, duty); break;
+    case 3: __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_4, duty); break;
+    default: break;
+  }
+}
+
+static void LED_Write_Mask(uint8_t mask, uint16_t duty) {
+  for (uint8_t i = 0; i < 4; i++) {
+    LED_Set_Duty(i, (mask & (1U << i)) ? duty : 0);
+  }
+}
+
+static void LED_Blink_Ack(uint8_t count) {
+  /* Brief visual feedback when switching keypad pages or validating a PIN */
+  for (uint8_t i = 0; i < count; i++) {
+    LED_Write_Mask(0x0F, 999);
+    HAL_Delay(70);
+    LED_Write_Mask(0x00, 0);
+    HAL_Delay(70);
+  }
+}
+
+/* ==================== HARDWARE TIMER CONTROLS ==================== */
+
+static void Set_TIM7_Period(uint16_t arr) {
+  if (arr < 150)   arr = 150;     // Fastest: 15 ms
+  if (arr > 20000) arr = 20000;   // Slowest: 2000 ms
+  sys.step_period = arr;
+  __HAL_TIM_SET_AUTORELOAD(&htim7, arr);
+  /* Prevent multi-second stall if CNT already passed the new smaller ARR */
+  if (__HAL_TIM_GET_COUNTER(&htim7) >= arr) {
+    __HAL_TIM_SET_COUNTER(&htim7, 0);
+  }
+}
+
+static void Set_TIM7_Prescaler(uint16_t psc) {
+  if (psc < 899)   psc = 899;     // Max 100 kHz tick
+  if (psc > 44999) psc = 44999;   // Min 2 kHz tick
+  sys.tim7_psc = psc;
+  __HAL_TIM_SET_PRESCALER(&htim7, psc);
+  TIM7->EGR = TIM_EGR_UG;         // Apply prescaler immediately
+}
+
+static void Set_TIM3_Prescaler(uint16_t psc) {
+  sys.tim3_psc = psc;
+  __HAL_TIM_SET_PRESCALER(&htim3, psc);
+  TIM3->EGR = TIM_EGR_UG;         // Apply PWM frequency change immediately
+}
+
+static void Set_TIM7_Paused(uint8_t pause) {
+  sys.paused = pause ? 1 : 0;
+  if (sys.paused) {
+    HAL_TIM_Base_Stop_IT(&htim7);
+  } else {
+    HAL_TIM_Base_Start_IT(&htim7);
+  }
+}
+
+static void Speed_Faster(void) {
+  uint16_t next = (uint16_t)((sys.step_period * 4U) / 5U); // 20% faster
+  if (next == sys.step_period && next > 150) next -= 50;
+  Set_TIM7_Period(next);
+}
+
+static void Speed_Slower(void) {
+  uint16_t next = (uint16_t)((sys.step_period * 5U) / 4U); // 25% slower
+  if (next == sys.step_period) next += 100;
+  Set_TIM7_Period(next);
+}
+
+static void Cycle_Brightness(void) {
+  if      (sys.brightness < 250) sys.brightness = 400;
+  else if (sys.brightness < 600) sys.brightness = 750;
+  else if (sys.brightness < 900) sys.brightness = 999;
+  else                           sys.brightness = 150;
+}
+
+static void Reset_Defaults(void) {
+  sys.mode        = MODE_CHASER;
+  sys.relay_mode  = RELAY_MODE_MANUAL;
+  sys.direction   = 0;
+  sys.active_mask = 0x0F;
+  sys.fast_mask   = 0x00;
+  sys.brightness  = 800;
+  Set_TIM7_Prescaler(8999);
+  Set_TIM7_Period(1999);
+  Set_TIM3_Prescaler(89);
+  Set_TIM7_Paused(0);
+}
+
+/* ==================== LED PATTERN ENGINE ==================== */
+
+static void Advance_Pattern_Step(void) {
+  toggle_phase ^= 1;
+
+  switch (sys.mode) {
+    case MODE_MANUAL_BOOST: {
+      /* Solid LEDs stay lit; LEDs in fast_mask blink every TIM7 tick */
+      uint8_t out_mask = sys.active_mask;
+      if (!toggle_phase) {
+        out_mask &= (uint8_t)(~sys.fast_mask);
+      }
+      LED_Write_Mask(out_mask, sys.brightness);
+      break;
+    }
+
+    case MODE_CHASER: {
+      if (sys.direction == 0) {
+        anim_pos = (anim_pos + 1U) & 0x03U;
+      } else {
+        anim_pos = (anim_pos == 0U) ? 3U : (anim_pos - 1U);
+      }
+      uint8_t mask = (uint8_t)((1U << anim_pos) & sys.active_mask);
+      LED_Write_Mask(mask, sys.brightness);
+      break;
+    }
+
+    case MODE_PINGPONG: {
+      int8_t next = (int8_t)anim_pos + pingpong_dir;
+      if (next >= 3) { next = 3; pingpong_dir = -1; }
+      else if (next <= 0) { next = 0; pingpong_dir = 1; }
+      anim_pos = (uint8_t)next;
+      LED_Write_Mask((uint8_t)((1U << anim_pos) & sys.active_mask), sys.brightness);
+      break;
+    }
+
+    case MODE_BINARY: {
+      if (sys.direction == 0) binary_val = (binary_val + 1U) & 0x0FU;
+      else                    binary_val = (binary_val - 1U) & 0x0FU;
+      LED_Write_Mask(binary_val, sys.brightness);
+      break;
+    }
+
+    case MODE_ALTERNATE: {
+      uint8_t group_a = sys.active_mask & 0x05U; // LED 1 & LED 3
+      uint8_t group_b = sys.active_mask & 0x0AU; // LED 2 & LED 4
+      if (group_a == 0 || group_b == 0) {
+        /* Fallback if user only selected e.g. LED 1 & LED 4 */
+        LED_Write_Mask(toggle_phase ? sys.active_mask : 0x00, sys.brightness);
+      } else {
+        LED_Write_Mask(toggle_phase ? group_a : group_b, sys.brightness);
+      }
+      break;
+    }
+
+    case MODE_BREATHING:
+    default:
+      /* Handled smoothly in Update_LED_Engine() */
+      break;
+  }
+
+  /* Relay automatic modes tied to TIM7 */
+  if (sys.relay_mode == RELAY_MODE_SYNC_CLICK) {
+    Relay_Set(toggle_phase);
+  } else if (sys.relay_mode == RELAY_MODE_SPEED_AUTO) {
+    Relay_Set(sys.step_period <= 600);
+  }
+}
+
+static void Update_LED_Engine(void) {
+  /* Consume TIM7 interrupt tick */
+  if (tim7_step_flag) {
+    tim7_step_flag = 0;
+    Advance_Pattern_Step();
+  }
+
+  /* Smooth PWM breathing (rate scales with sys.step_period) */
+  if (sys.mode == MODE_BREATHING && !sys.paused) {
+    uint32_t now = HAL_GetTick();
+    uint32_t interval_ms = sys.step_period / 100U;
+    if (interval_ms < 5U)  interval_ms = 5U;
+    if (interval_ms > 50U) interval_ms = 50U;
+
+    if ((now - last_breath_tick) >= interval_ms) {
+      last_breath_tick = now;
+      breath_val += (breath_dir * 25);
+      if (breath_val >= (int16_t)sys.brightness) {
+        breath_val = (int16_t)sys.brightness;
+        breath_dir = -1;
+      } else if (breath_val <= 10) {
+        breath_val = 10;
+        breath_dir = 1;
+      }
+      LED_Write_Mask(sys.active_mask, (uint16_t)breath_val);
+    }
+  }
+
+  /* Check one-shot relay auto-off timer */
+  if (sys.relay_off_tick != 0 && (int32_t)(HAL_GetTick() - sys.relay_off_tick) >= 0) {
+    sys.relay_off_tick = 0;
+    Relay_Set(0);
+  }
+}
+
+/* ==================== IR COMBO & COMMAND PARSER ==================== */
+
+static void Execute_IR_Combo(uint32_t code) {
+  switch (code) {
+    /* Single digits 0..9 */
+    case 0:
+      sys.active_mask = 0x00;
+      sys.fast_mask   = 0x00;
+      LED_Write_Mask(0x00, 0);
+      break;
+    case 1:
+    case 2:
+    case 3:
+    case 4: {
+      uint8_t bit = (uint8_t)(1U << (code - 1U));
+      sys.mode = MODE_MANUAL_BOOST;
+      sys.active_mask ^= bit;
+      sys.fast_mask   &= (uint8_t)(~bit);
+      LED_Write_Mask(sys.active_mask, sys.brightness);
+      break;
+    }
+    case 5: sys.mode = MODE_CHASER;    if (!sys.active_mask) sys.active_mask = 0x0F; break;
+    case 6: sys.mode = MODE_PINGPONG;  if (!sys.active_mask) sys.active_mask = 0x0F; break;
+    case 7: sys.mode = MODE_BINARY;    break;
+    case 8: sys.mode = MODE_BREATHING; if (!sys.active_mask) sys.active_mask = 0x0F; break;
+    case 9: sys.mode = MODE_ALTERNATE; if (!sys.active_mask) sys.active_mask = 0x0F; break;
+
+    /* Multi-digit Combos */
+    case 12: // Enable LED 1 & 2, boost them, double speed
+      sys.mode         = MODE_MANUAL_BOOST;
+      sys.active_mask |= (1U << 0) | (1U << 1);
+      sys.fast_mask   |= (1U << 0) | (1U << 1);
+      Set_TIM7_Period(sys.step_period / 2U);
+      break;
+
+    case 23: // Enable LED 2 & 3, boost them, double speed
+      sys.mode         = MODE_MANUAL_BOOST;
+      sys.active_mask |= (1U << 1) | (1U << 2);
+      sys.fast_mask   |= (1U << 1) | (1U << 2);
+      Set_TIM7_Period(sys.step_period / 2U);
+      break;
+
+    case 34: // Enable LED 3 & 4, boost them, double speed
+      sys.mode         = MODE_MANUAL_BOOST;
+      sys.active_mask |= (1U << 2) | (1U << 3);
+      sys.fast_mask   |= (1U << 2) | (1U << 3);
+      Set_TIM7_Period(sys.step_period / 2U);
+      break;
+
+    case 14: // Outer LEDs 1 & 4 fast strobe
+      sys.mode        = MODE_ALTERNATE;
+      sys.active_mask = (1U << 0) | (1U << 3);
+      Set_TIM7_Period(500);
+      break;
+
+    case 123: // Fast 3-LED chaser
+      sys.mode        = MODE_CHASER;
+      sys.active_mask = 0x07;
+      Set_TIM7_Period(500);
+      break;
+
+    case 1234: // Turbo Party Mode
+      sys.mode        = MODE_PINGPONG;
+      sys.active_mask = 0x0F;
+      sys.relay_mode  = RELAY_MODE_SYNC_CLICK;
+      Set_TIM7_Period(600);
+      Set_TIM7_Paused(0);
+      break;
+
+    case 55: // Hardware 10 Hz PWM Strobe
+      Set_TIM3_Prescaler(8999);
+      break;
+
+    case 66: // Smooth 1 kHz PWM
+      Set_TIM3_Prescaler(89);
+      break;
+
+    case 77: // 3-second relay pulse
+      sys.relay_mode = RELAY_MODE_MANUAL;
+      Relay_Pulse_Ms(3000);
+      break;
+
+    case 88: // Reverse direction + invert LED mask
+      sys.direction   ^= 1U;
+      sys.active_mask  = (uint8_t)((~sys.active_mask) & 0x0FU);
+      break;
+
+    case 99: // Secret relay toggle
+      sys.relay_mode = RELAY_MODE_MANUAL;
+      Relay_Toggle();
+      break;
+
+    case 00: // Master Kill (triggered via two 0s -> handled by digit count check below)
+    default:
+      break;
+  }
+}
+
+static void Push_IR_Digit(uint8_t digit) {
+  uint32_t now = HAL_GetTick();
+  if (combo_digits > 0 && (now - combo_last_tick) < 700U) {
+    if (combo_digits < 4U) {
+      combo_buffer = (combo_buffer * 10U) + digit;
+      combo_digits++;
+    }
+  } else {
+    combo_buffer = digit;
+    combo_digits = 1;
+  }
+  combo_last_tick = now;
+}
+
+static void Flush_IR_Combo(void) {
+  if (combo_digits == 0) return;
+
+  /* Distinguish single '0' (LEDs off) from '00' (Master Kill) */
+  if (combo_buffer == 0 && combo_digits >= 2) {
+    sys.active_mask = 0x00;
+    sys.fast_mask   = 0x00;
+    sys.relay_mode  = RELAY_MODE_MANUAL;
+    Set_TIM7_Paused(1);
+    LED_Write_Mask(0x00, 0);
+    Relay_Set(0);
+  } else {
+    Execute_IR_Combo(combo_buffer);
+  }
+
+  combo_buffer = 0;
+  combo_digits = 0;
+}
+
+static void Handle_IR_Command(uint8_t cmd, uint8_t is_repeat) {
+  /* Only allow hold-to-repeat on speed UP and DOWN */
+  if (is_repeat) {
+    if (cmd == IR_CMD_UP)   Speed_Faster();
+    if (cmd == IR_CMD_DOWN) Speed_Slower();
+    return;
+  }
+
+  switch (cmd) {
+    case IR_CMD_0:     Push_IR_Digit(0); break;
+    case IR_CMD_1:     Push_IR_Digit(1); break;
+    case IR_CMD_2:     Push_IR_Digit(2); break;
+    case IR_CMD_3:     Push_IR_Digit(3); break;
+    case IR_CMD_4:     Push_IR_Digit(4); break;
+    case IR_CMD_5:     Push_IR_Digit(5); break;
+    case IR_CMD_6:     Push_IR_Digit(6); break;
+    case IR_CMD_7:     Push_IR_Digit(7); break;
+    case IR_CMD_8:     Push_IR_Digit(8); break;
+    case IR_CMD_9:     Push_IR_Digit(9); break;
+
+    case IR_CMD_UP:    Speed_Faster(); break;
+    case IR_CMD_DOWN:  Speed_Slower(); break;
+    case IR_CMD_LEFT:  sys.direction = 1; break;
+    case IR_CMD_RIGHT: sys.direction = 0; break;
+
+    case IR_CMD_OK:
+      if (combo_digits > 0) Flush_IR_Combo();
+      else                  Set_TIM7_Paused(!sys.paused);
+      break;
+
+    case IR_CMD_STAR:  Cycle_Brightness(); break;
+    case IR_CMD_HASH:  Reset_Defaults();   break;
+    default:           break;
+  }
+}
+
+static void Poll_IR_Tasks(void) {
+  if (ir_cmd_ready) {
+    ir_cmd_ready = 0;
+    Handle_IR_Command(ir_rx_cmd, 0);
+  }
+  if (ir_repeat_ready) {
+    ir_repeat_ready = 0;
+    Handle_IR_Command(ir_last_valid_cmd, 1);
+  }
+  if (combo_digits > 0 && (HAL_GetTick() - combo_last_tick) >= 700U) {
+    Flush_IR_Combo();
+  }
+}
+
+/* ==================== 4x4 MATRIX KEYPAD ENGINE ==================== */
+
+static char Keypad_Scan_Raw(void) {
+  char detected = 0;
+  for (uint8_t r = 0; r < 4; r++) {
+    HAL_GPIO_WritePin(ROW_PORTS[r], ROW_PINS[r], GPIO_PIN_RESET);
+    for (volatile uint16_t d = 0; d < 60; d++) { __NOP(); } // ~1-2 us settle time
+
+    for (uint8_t c = 0; c < 4; c++) {
+      if (HAL_GPIO_ReadPin(COL_PORTS[c], COL_PINS[c]) == GPIO_PIN_RESET) {
+        detected = KEYMAP[r][c];
+        break;
+      }
+    }
+    HAL_GPIO_WritePin(ROW_PORTS[r], ROW_PINS[r], GPIO_PIN_SET);
+    if (detected != 0) break;
+  }
+  return detected;
+}
+
+static void Handle_Keypad_Key(char key) {
+  /* Handle 4-digit PIN entry when armed from Page 2 '*' */
+  if (pin_mode) {
+    if (key >= '0' && key <= '9') {
+      pin_buffer = (uint16_t)(pin_buffer * 10U + (uint16_t)(key - '0'));
+      pin_digits++;
+      if (pin_digits >= 4) {
+        pin_mode = 0;
+        if (pin_buffer == SECRET_PIN) {
+          sys.relay_mode = RELAY_MODE_MANUAL;
+          Relay_Toggle();
+          LED_Blink_Ack(2); // Success
+        } else {
+          LED_Blink_Ack(4); // Wrong PIN
+        }
+        pin_buffer = 0;
+        pin_digits = 0;
+      }
+    } else {
+      pin_mode = 0;
+      pin_buffer = 0;
+      pin_digits = 0;
+    }
+    return;
+  }
+
+  /* 'D' switches between Page 1 (Control) and Page 2 (Timer Lab) */
+  if (key == 'D') {
+    sys.keypad_page ^= 1U;
+    LED_Blink_Ack(sys.keypad_page ? 2 : 1);
+    return;
+  }
+
+  if (sys.keypad_page == 0) {
+    /* ---------- PAGE 1: PATTERN, SPEED & RELAY CONTROL ---------- */
+    switch (key) {
+      case '1': sys.active_mask ^= (1U << 0); LED_Write_Mask(sys.active_mask, sys.brightness); break;
+      case '2': sys.active_mask ^= (1U << 1); LED_Write_Mask(sys.active_mask, sys.brightness); break;
+      case '3': sys.active_mask ^= (1U << 2); LED_Write_Mask(sys.active_mask, sys.brightness); break;
+      case '4': sys.active_mask ^= (1U << 3); LED_Write_Mask(sys.active_mask, sys.brightness); break;
+      case '5': Speed_Faster(); break;
+      case '6': Speed_Slower(); break;
+      case '7': sys.mode = (LedMode_t)((sys.mode + 1U) % MODE_COUNT); break;
+      case '8': sys.direction ^= 1U; break;
+      case '9': Cycle_Brightness(); break;
+      case '0': Set_TIM7_Paused(!sys.paused); break;
+      case 'A': sys.relay_mode = RELAY_MODE_MANUAL; Relay_Toggle(); break;
+      case 'B':
+        sys.relay_mode = (RelayMode_t)((sys.relay_mode + 1U) % 3U);
+        if (sys.relay_mode == RELAY_MODE_MANUAL) Relay_Set(0);
+        break;
+      case 'C':
+        if      (sys.tim3_psc == 89)   Set_TIM3_Prescaler(8999);  // 10 Hz strobe
+        else if (sys.tim3_psc == 8999) Set_TIM3_Prescaler(22499); // 4 Hz slow pulse
+        else                           Set_TIM3_Prescaler(89);    // 1 kHz smooth
+        break;
+      case '*': // Master Kill
+        sys.active_mask = 0x00;
+        sys.fast_mask   = 0x00;
+        sys.relay_mode  = RELAY_MODE_MANUAL;
+        Set_TIM7_Paused(1);
+        LED_Write_Mask(0x00, 0);
+        Relay_Set(0);
+        break;
+      case '#': // All LEDs ON + Reset
+        Reset_Defaults();
+        break;
+      default: break;
+    }
+  } else {
+    /* ---------- PAGE 2: DIRECT HARDWARE TIMER LAB ---------- */
+    switch (key) {
+      case '1': Set_TIM7_Period(499);  break;  // 50 ms Turbo
+      case '2': Set_TIM7_Period(1999); break;  // 200 ms Medium
+      case '3': Set_TIM7_Period(9999); break;  // 1000 ms Heartbeat
+      case '4': Set_TIM3_Prescaler(89);   break; // 1 kHz smooth PWM
+      case '5': Set_TIM3_Prescaler(899);  break; // 100 Hz PWM
+      case '6': Set_TIM3_Prescaler(8999); break; // 10 Hz hardware strobe
+      case '7': sys.brightness = 50;  break;   // 5% duty
+      case '8': sys.brightness = 500; break;   // 50% duty
+      case '9': sys.brightness = 999; break;   // 100% duty
+      case '0': // Single-step TIM7 manually
+        Set_TIM7_Paused(1);
+        Advance_Pattern_Step();
+        break;
+      case 'A': Set_TIM7_Prescaler(sys.tim7_psc / 2U); break; // 2x TIM7 clock
+      case 'B': Set_TIM7_Prescaler(sys.tim7_psc * 2U); break; // 0.5x TIM7 clock
+      case 'C': sys.relay_mode = RELAY_MODE_MANUAL; Relay_Pulse_Ms(3000); break;
+      case '*': // Arm 4-digit PIN entry
+        pin_mode   = 1;
+        pin_buffer = 0;
+        pin_digits = 0;
+        LED_Blink_Ack(1);
+        break;
+      case '#': // Restore timer prescalers
+        Set_TIM7_Prescaler(8999);
+        Set_TIM3_Prescaler(89);
+        break;
+      default: break;
+    }
+  }
+}
+
+static void Poll_Keypad(void) {
+  uint32_t now = HAL_GetTick();
+  if ((now - last_scan_tick) < 25U) return; // 40 Hz non-blocking scan
+  last_scan_tick = now;
+
+  char current = Keypad_Scan_Raw();
+  if (current != 0 && last_key_state == 0) {
+    Handle_Keypad_Key(current);
+  }
+  last_key_state = current;
+}
+
+/* ==================== INTERRUPT CALLBACKS ==================== */
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  if (GPIO_Pin != GPIO_PIN_0) return;
+
+  uint32_t now = __HAL_TIM_GET_COUNTER(&htim2);
+  uint32_t dt  = now - ir_last_edge_us; // Unsigned subtraction handles 32-bit wrap
+  ir_last_edge_us = now;
+
+  /* 1. NEC Start pulse: ~13.5 ms between first two falling edges */
+  if (dt >= 12500U && dt <= 14800U) {
+    ir_receiving = 1;
+    ir_bit_index = 0;
+    ir_shift_reg = 0;
+    return;
+  }
+
+  /* 2. NEC Repeat pulse (button held): ~11.25 ms */
+  if (dt >= 10500U && dt < 12500U) {
+    ir_repeat_ready = 1;
+    return;
+  }
+
+  /* 3. Data bits (32 bits total) */
+  if (ir_receiving) {
+    if (dt >= 900U && dt <= 1450U) {
+      ir_shift_reg = (ir_shift_reg << 1);         // Bit '0' (~1.125 ms)
+    } else if (dt >= 1800U && dt <= 2700U) {
+      ir_shift_reg = (ir_shift_reg << 1) | 1U;    // Bit '1' (~2.25 ms)
+    } else {
+      ir_receiving = 0; // Noise glitch -- abort frame
+      return;
+    }
+
+    ir_bit_index++;
+    if (ir_bit_index >= 32U) {
+      ir_receiving = 0;
+      uint8_t cmd     = (uint8_t)((ir_shift_reg >> 8) & 0xFFU);
+      uint8_t inv_cmd = (uint8_t)(ir_shift_reg & 0xFFU);
+
+      /* Validate NEC checksum: cmd XOR ~cmd must equal 0xFF */
+      if ((uint8_t)(cmd ^ inv_cmd) == 0xFFU) {
+        dbg_last_ir_frame = ir_shift_reg;
+        dbg_last_ir_cmd   = cmd;
+        ir_rx_cmd         = cmd;
+        ir_last_valid_cmd = cmd;
+        ir_cmd_ready      = 1;
+      }
+    }
+  }
+}
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+  if (htim->Instance == TIM7) {
+    tim7_step_flag = 1;
+  }
+}

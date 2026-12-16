@@ -1,0 +1,971 @@
+ARM GAS  /tmp/ccWtadlK.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"stm32f4xx_nucleo.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c"
+  20              		.section	.text.BSP_GetVersion,"ax",%progbits
+  21              		.align	1
+  22              		.global	BSP_GetVersion
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	BSP_GetVersion:
+  28              	.LFB134:
+   1:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+   2:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ******************************************************************************
+   3:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @file    stm32f4xx_nucleo.c
+   4:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @author  MCD Application Team
+   5:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief   This file provides set of firmware functions to manage:
+   6:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *          - LEDs and push-button available on STM32F4XX-Nucleo Kit 
+   7:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *            from STMicroelectronics
+   8:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *          - LCD, joystick and microSD available on Adafruit 1.8" TFT LCD 
+   9:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *            shield (reference ID 802)
+  10:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ******************************************************************************
+  11:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @attention
+  12:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *
+  13:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * Copyright (c) 2017 STMicroelectronics.
+  14:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * All rights reserved.
+  15:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *
+  16:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  17:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * in the root directory of this software component.
+  18:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  19:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *
+  20:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   ******************************************************************************
+  21:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+  22:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+  23:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* Includes ------------------------------------------------------------------*/
+  24:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #include "stm32f4xx_nucleo.h"
+  25:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  26:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup BSP BSP
+  27:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  28:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  29:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  30:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO STM32F4XX NUCLEO
+ARM GAS  /tmp/ccWtadlK.s 			page 2
+
+
+  31:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  32:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */   
+  33:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+  34:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL STM32F4XX NUCLEO LOW LEVEL
+  35:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief This file provides set of firmware functions to manage Leds and push-button
+  36:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *        available on STM32F4xx-Nucleo Kit from STMicroelectronics.
+  37:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  38:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  39:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  40:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_TypesDefinitions STM32F4XX NUCLEO LOW LEVEL Privat
+  41:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  42:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  43:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  44:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+  45:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  46:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  47:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  48:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Defines STM32F4XX NUCLEO LOW LEVEL Private Defines
+  49:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  50:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  51:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  52:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  53:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief STM32F4xx NUCLEO BSP Driver version number V1.2.9
+  54:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+  55:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_MAIN   (0x01) /*!< [31:24] main version */
+  56:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_SUB1   (0x02) /*!< [23:16] sub1 version */
+  57:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_SUB2   (0x09) /*!< [15:8]  sub2 version */
+  58:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION_RC     (0x00) /*!< [7:0]  release candidate */ 
+  59:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define __STM32F4xx_NUCLEO_BSP_VERSION        ((__STM32F4xx_NUCLEO_BSP_VERSION_MAIN << 24)\
+  60:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                                              |(__STM32F4xx_NUCLEO_BSP_VERSION_SUB1 << 16)\
+  61:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                                              |(__STM32F4xx_NUCLEO_BSP_VERSION_SUB2 << 8 )\
+  62:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****                                              |(__STM32F4xx_NUCLEO_BSP_VERSION_RC))   
+  63:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  64:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  65:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief LINK SD Card
+  66:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+  67:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define SD_DUMMY_BYTE            0xFF    
+  68:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #define SD_NO_RESPONSE_EXPECTED  0x80
+  69:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  70:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  71:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+  72:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  73:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  74:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Macros STM32F4XX NUCLEO LOW LEVEL Private Macros
+  75:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  76:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  77:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  78:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+  79:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  80:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  81:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Variables STM32F4XX NUCLEO LOW LEVEL Private Varia
+  82:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+  83:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+  84:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** GPIO_TypeDef* GPIO_PORT[LEDn] = {LED2_GPIO_PORT};
+  85:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  86:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** const uint16_t GPIO_PIN[LEDn] = {LED2_PIN};
+  87:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ARM GAS  /tmp/ccWtadlK.s 			page 3
+
+
+  88:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** GPIO_TypeDef* BUTTON_PORT[BUTTONn] = {KEY_BUTTON_GPIO_PORT}; 
+  89:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** const uint16_t BUTTON_PIN[BUTTONn] = {KEY_BUTTON_PIN}; 
+  90:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** const uint8_t BUTTON_IRQn[BUTTONn] = {KEY_BUTTON_EXTI_IRQn};
+  91:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  92:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+  93:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****  * @brief BUS variables
+  94:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****  */
+  95:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+  96:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef ADAFRUIT_TFT_JOY_SD_ID802
+  97:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_SPI_MODULE_ENABLED
+  98:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint32_t SpixTimeout = NUCLEO_SPIx_TIMEOUT_MAX; /*<! Value of Timeout when SPI communication fails 
+  99:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static SPI_HandleTypeDef hnucleo_Spi;
+ 100:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_SPI_MODULE_ENABLED */
+ 101:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 102:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_ADC_MODULE_ENABLED
+ 103:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static ADC_HandleTypeDef hnucleo_Adc;
+ 104:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* ADC channel configuration structure declaration */
+ 105:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static ADC_ChannelConfTypeDef sConfig;
+ 106:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_ADC_MODULE_ENABLED */
+ 107:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* ADAFRUIT_TFT_JOY_SD_ID802 */
+ 108:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 109:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 110:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+ 111:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+ 112:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 113:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_FunctionPrototypes STM32F4XX NUCLEO LOW LEVEL Priv
+ 114:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+ 115:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 116:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef ADAFRUIT_TFT_JOY_SD_ID802
+ 117:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 118:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_SPI_MODULE_ENABLED
+ 119:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_Init(void);
+ 120:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_Write(uint8_t Value);
+ 121:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_WriteReadData(const uint8_t *DataIn, uint8_t *DataOut, uint16_t DataLegnth);
+ 122:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_Error(void);
+ 123:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       SPIx_MspInit(SPI_HandleTypeDef *hspi);
+ 124:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 125:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* SD IO functions */
+ 126:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              SD_IO_Init(void);
+ 127:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              SD_IO_CSState(uint8_t state);
+ 128:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              SD_IO_WriteReadData(const uint8_t *DataIn, uint8_t *DataOut, uint16_t DataLength)
+ 129:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint8_t           SD_IO_WriteByte(uint8_t Data);
+ 130:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 131:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /* LCD IO functions */
+ 132:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_Init(void);
+ 133:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_WriteData(uint8_t Data);
+ 134:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_WriteMultipleData(uint8_t *pData, uint32_t Size);
+ 135:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_IO_WriteReg(uint8_t LCDReg);
+ 136:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void              LCD_Delay(uint32_t delay);
+ 137:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_SPI_MODULE_ENABLED */
+ 138:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 139:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #ifdef HAL_ADC_MODULE_ENABLED
+ 140:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       ADCx_Init(void);
+ 141:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       ADCx_DeInit(void);
+ 142:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void       ADCx_MspInit(ADC_HandleTypeDef *hadc);
+ 143:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** static void ADCx_MspDeInit(ADC_HandleTypeDef *hadc);
+ 144:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* HAL_ADC_MODULE_ENABLED */
+ARM GAS  /tmp/ccWtadlK.s 			page 4
+
+
+ 145:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 146:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** #endif /* ADAFRUIT_TFT_JOY_SD_ID802 */
+ 147:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 148:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 149:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @}
+ 150:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+ 151:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 152:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /** @defgroup STM32F4XX_NUCLEO_LOW_LEVEL_Private_Functions STM32F4XX NUCLEO LOW LEVEL Private Funct
+ 153:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @{
+ 154:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */ 
+ 155:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 156:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 157:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  This method returns the STM32F4xx NUCLEO BSP Driver revision
+ 158:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @retval version: 0xXYZR (8bits for each decimal, R for RC)
+ 159:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 160:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint32_t BSP_GetVersion(void)
+ 161:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+  29              		.loc 1 161 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+ 162:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return __STM32F4xx_NUCLEO_BSP_VERSION;
+  34              		.loc 1 162 3 view .LVU1
+ 163:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+  35              		.loc 1 163 1 is_stmt 0 view .LVU2
+  36 0000 0048     		ldr	r0, .L2
+  37 0002 7047     		bx	lr
+  38              	.L3:
+  39              		.align	2
+  40              	.L2:
+  41 0004 00090201 		.word	16910592
+  42              		.cfi_endproc
+  43              	.LFE134:
+  45              		.section	.text.BSP_LED_Init,"ax",%progbits
+  46              		.align	1
+  47              		.global	BSP_LED_Init
+  48              		.syntax unified
+  49              		.thumb
+  50              		.thumb_func
+  52              	BSP_LED_Init:
+  53              	.LVL0:
+  54              	.LFB135:
+ 164:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 165:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 166:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Configures LED GPIO.
+ 167:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be configured. 
+ 168:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 169:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2
+ 170:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 171:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_Init(Led_TypeDef Led)
+ 172:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+  55              		.loc 1 172 1 is_stmt 1 view -0
+  56              		.cfi_startproc
+  57              		@ args = 0, pretend = 0, frame = 24
+  58              		@ frame_needed = 0, uses_anonymous_args = 0
+  59              		.loc 1 172 1 is_stmt 0 view .LVU4
+ARM GAS  /tmp/ccWtadlK.s 			page 5
+
+
+  60 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  61              	.LCFI0:
+  62              		.cfi_def_cfa_offset 20
+  63              		.cfi_offset 4, -20
+  64              		.cfi_offset 5, -16
+  65              		.cfi_offset 6, -12
+  66              		.cfi_offset 7, -8
+  67              		.cfi_offset 14, -4
+  68 0002 87B0     		sub	sp, sp, #28
+  69              	.LCFI1:
+  70              		.cfi_def_cfa_offset 48
+  71 0004 0446     		mov	r4, r0
+ 173:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  GPIO_InitStruct;
+  72              		.loc 1 173 3 is_stmt 1 view .LVU5
+ 174:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 175:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable the GPIO_LED Clock */
+ 176:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   LEDx_GPIO_CLK_ENABLE(Led);
+  73              		.loc 1 176 3 view .LVU6
+  74              	.LBB2:
+  75              		.loc 1 176 3 view .LVU7
+  76 0006 0025     		movs	r5, #0
+  77 0008 0095     		str	r5, [sp]
+  78              		.loc 1 176 3 view .LVU8
+  79 000a 0F4B     		ldr	r3, .L6
+  80 000c 1A6B     		ldr	r2, [r3, #48]
+  81 000e 42F00102 		orr	r2, r2, #1
+  82 0012 1A63     		str	r2, [r3, #48]
+  83              		.loc 1 176 3 view .LVU9
+  84 0014 1B6B     		ldr	r3, [r3, #48]
+  85 0016 03F00103 		and	r3, r3, #1
+  86 001a 0093     		str	r3, [sp]
+  87              		.loc 1 176 3 view .LVU10
+  88 001c 009B     		ldr	r3, [sp]
+  89              	.LBE2:
+  90              		.loc 1 176 3 view .LVU11
+ 177:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 178:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Configure the GPIO_LED pin */
+ 179:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pin = GPIO_PIN[Led];
+  91              		.loc 1 179 3 view .LVU12
+  92              		.loc 1 179 23 is_stmt 0 view .LVU13
+  93 001e 2027     		movs	r7, #32
+  94 0020 0197     		str	r7, [sp, #4]
+ 180:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  95              		.loc 1 180 3 is_stmt 1 view .LVU14
+  96              		.loc 1 180 24 is_stmt 0 view .LVU15
+  97 0022 0123     		movs	r3, #1
+  98 0024 0293     		str	r3, [sp, #8]
+ 181:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  99              		.loc 1 181 3 is_stmt 1 view .LVU16
+ 100              		.loc 1 181 24 is_stmt 0 view .LVU17
+ 101 0026 0395     		str	r5, [sp, #12]
+ 182:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 102              		.loc 1 182 3 is_stmt 1 view .LVU18
+ 103              		.loc 1 182 25 is_stmt 0 view .LVU19
+ 104 0028 0223     		movs	r3, #2
+ 105 002a 0493     		str	r3, [sp, #16]
+ 183:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ARM GAS  /tmp/ccWtadlK.s 			page 6
+
+
+ 184:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_Init(GPIO_PORT[Led], &GPIO_InitStruct);
+ 106              		.loc 1 184 3 is_stmt 1 view .LVU20
+ 107 002c 074E     		ldr	r6, .L6+4
+ 108 002e 01A9     		add	r1, sp, #4
+ 109 0030 56F82000 		ldr	r0, [r6, r0, lsl #2]
+ 110              	.LVL1:
+ 111              		.loc 1 184 3 is_stmt 0 view .LVU21
+ 112 0034 FFF7FEFF 		bl	HAL_GPIO_Init
+ 113              	.LVL2:
+ 185:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 186:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET); 
+ 114              		.loc 1 186 3 is_stmt 1 view .LVU22
+ 115 0038 2A46     		mov	r2, r5
+ 116 003a 3946     		mov	r1, r7
+ 117 003c 56F82400 		ldr	r0, [r6, r4, lsl #2]
+ 118 0040 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 119              	.LVL3:
+ 187:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 120              		.loc 1 187 1 is_stmt 0 view .LVU23
+ 121 0044 07B0     		add	sp, sp, #28
+ 122              	.LCFI2:
+ 123              		.cfi_def_cfa_offset 20
+ 124              		@ sp needed
+ 125 0046 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 126              	.LVL4:
+ 127              	.L7:
+ 128              		.loc 1 187 1 view .LVU24
+ 129              		.align	2
+ 130              	.L6:
+ 131 0048 00380240 		.word	1073887232
+ 132 004c 00000000 		.word	GPIO_PORT
+ 133              		.cfi_endproc
+ 134              	.LFE135:
+ 136              		.section	.text.BSP_LED_DeInit,"ax",%progbits
+ 137              		.align	1
+ 138              		.global	BSP_LED_DeInit
+ 139              		.syntax unified
+ 140              		.thumb
+ 141              		.thumb_func
+ 143              	BSP_LED_DeInit:
+ 144              	.LVL5:
+ 145              	.LFB136:
+ 188:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 189:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 190:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  DeInit LEDs.
+ 191:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: LED to be de-init. 
+ 192:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of the following values:
+ 193:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg  LED2
+ 194:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @note Led DeInit does not disable the GPIO clock nor disable the Mfx 
+ 195:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 196:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_DeInit(Led_TypeDef Led)
+ 197:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 146              		.loc 1 197 1 is_stmt 1 view -0
+ 147              		.cfi_startproc
+ 148              		@ args = 0, pretend = 0, frame = 24
+ 149              		@ frame_needed = 0, uses_anonymous_args = 0
+ 150              		.loc 1 197 1 is_stmt 0 view .LVU26
+ARM GAS  /tmp/ccWtadlK.s 			page 7
+
+
+ 151 0000 30B5     		push	{r4, r5, lr}
+ 152              	.LCFI3:
+ 153              		.cfi_def_cfa_offset 12
+ 154              		.cfi_offset 4, -12
+ 155              		.cfi_offset 5, -8
+ 156              		.cfi_offset 14, -4
+ 157 0002 87B0     		sub	sp, sp, #28
+ 158              	.LCFI4:
+ 159              		.cfi_def_cfa_offset 40
+ 160 0004 0446     		mov	r4, r0
+ 198:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 161              		.loc 1 198 3 is_stmt 1 view .LVU27
+ 199:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 200:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Turn off LED */
+ 201:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET);
+ 162              		.loc 1 201 3 view .LVU28
+ 163 0006 074D     		ldr	r5, .L10
+ 164 0008 0022     		movs	r2, #0
+ 165 000a 2021     		movs	r1, #32
+ 166 000c 55F82000 		ldr	r0, [r5, r0, lsl #2]
+ 167              	.LVL6:
+ 168              		.loc 1 201 3 is_stmt 0 view .LVU29
+ 169 0010 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 170              	.LVL7:
+ 202:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* DeInit the GPIO_LED pin */
+ 203:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   gpio_init_structure.Pin = GPIO_PIN[Led];
+ 171              		.loc 1 203 3 is_stmt 1 view .LVU30
+ 172              		.loc 1 203 27 is_stmt 0 view .LVU31
+ 173 0014 2021     		movs	r1, #32
+ 174 0016 0191     		str	r1, [sp, #4]
+ 204:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_DeInit(GPIO_PORT[Led], gpio_init_structure.Pin);
+ 175              		.loc 1 204 3 is_stmt 1 view .LVU32
+ 176 0018 55F82400 		ldr	r0, [r5, r4, lsl #2]
+ 177 001c FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 178              	.LVL8:
+ 205:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 179              		.loc 1 205 1 is_stmt 0 view .LVU33
+ 180 0020 07B0     		add	sp, sp, #28
+ 181              	.LCFI5:
+ 182              		.cfi_def_cfa_offset 12
+ 183              		@ sp needed
+ 184 0022 30BD     		pop	{r4, r5, pc}
+ 185              	.LVL9:
+ 186              	.L11:
+ 187              		.loc 1 205 1 view .LVU34
+ 188              		.align	2
+ 189              	.L10:
+ 190 0024 00000000 		.word	GPIO_PORT
+ 191              		.cfi_endproc
+ 192              	.LFE136:
+ 194              		.section	.text.BSP_LED_On,"ax",%progbits
+ 195              		.align	1
+ 196              		.global	BSP_LED_On
+ 197              		.syntax unified
+ 198              		.thumb
+ 199              		.thumb_func
+ 201              	BSP_LED_On:
+ARM GAS  /tmp/ccWtadlK.s 			page 8
+
+
+ 202              	.LVL10:
+ 203              	.LFB137:
+ 206:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 207:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 208:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Turns selected LED On.
+ 209:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be set on. 
+ 210:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 211:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2
+ 212:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 213:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_On(Led_TypeDef Led)
+ 214:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 204              		.loc 1 214 1 is_stmt 1 view -0
+ 205              		.cfi_startproc
+ 206              		@ args = 0, pretend = 0, frame = 0
+ 207              		@ frame_needed = 0, uses_anonymous_args = 0
+ 208              		.loc 1 214 1 is_stmt 0 view .LVU36
+ 209 0000 08B5     		push	{r3, lr}
+ 210              	.LCFI6:
+ 211              		.cfi_def_cfa_offset 8
+ 212              		.cfi_offset 3, -8
+ 213              		.cfi_offset 14, -4
+ 215:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_SET); 
+ 214              		.loc 1 215 3 is_stmt 1 view .LVU37
+ 215 0002 0122     		movs	r2, #1
+ 216 0004 2021     		movs	r1, #32
+ 217 0006 034B     		ldr	r3, .L14
+ 218 0008 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 219              	.LVL11:
+ 220              		.loc 1 215 3 is_stmt 0 view .LVU38
+ 221 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 222              	.LVL12:
+ 216:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 223              		.loc 1 216 1 view .LVU39
+ 224 0010 08BD     		pop	{r3, pc}
+ 225              	.L15:
+ 226 0012 00BF     		.align	2
+ 227              	.L14:
+ 228 0014 00000000 		.word	GPIO_PORT
+ 229              		.cfi_endproc
+ 230              	.LFE137:
+ 232              		.section	.text.BSP_LED_Off,"ax",%progbits
+ 233              		.align	1
+ 234              		.global	BSP_LED_Off
+ 235              		.syntax unified
+ 236              		.thumb
+ 237              		.thumb_func
+ 239              	BSP_LED_Off:
+ 240              	.LVL13:
+ 241              	.LFB138:
+ 217:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 218:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 219:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Turns selected LED Off.
+ 220:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be set off. 
+ 221:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 222:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2
+ 223:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 224:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_Off(Led_TypeDef Led)
+ARM GAS  /tmp/ccWtadlK.s 			page 9
+
+
+ 225:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 242              		.loc 1 225 1 is_stmt 1 view -0
+ 243              		.cfi_startproc
+ 244              		@ args = 0, pretend = 0, frame = 0
+ 245              		@ frame_needed = 0, uses_anonymous_args = 0
+ 246              		.loc 1 225 1 is_stmt 0 view .LVU41
+ 247 0000 08B5     		push	{r3, lr}
+ 248              	.LCFI7:
+ 249              		.cfi_def_cfa_offset 8
+ 250              		.cfi_offset 3, -8
+ 251              		.cfi_offset 14, -4
+ 226:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_WritePin(GPIO_PORT[Led], GPIO_PIN[Led], GPIO_PIN_RESET); 
+ 252              		.loc 1 226 3 is_stmt 1 view .LVU42
+ 253 0002 0022     		movs	r2, #0
+ 254 0004 2021     		movs	r1, #32
+ 255 0006 034B     		ldr	r3, .L18
+ 256 0008 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 257              	.LVL14:
+ 258              		.loc 1 226 3 is_stmt 0 view .LVU43
+ 259 000c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 260              	.LVL15:
+ 227:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 261              		.loc 1 227 1 view .LVU44
+ 262 0010 08BD     		pop	{r3, pc}
+ 263              	.L19:
+ 264 0012 00BF     		.align	2
+ 265              	.L18:
+ 266 0014 00000000 		.word	GPIO_PORT
+ 267              		.cfi_endproc
+ 268              	.LFE138:
+ 270              		.section	.text.BSP_LED_Toggle,"ax",%progbits
+ 271              		.align	1
+ 272              		.global	BSP_LED_Toggle
+ 273              		.syntax unified
+ 274              		.thumb
+ 275              		.thumb_func
+ 277              	BSP_LED_Toggle:
+ 278              	.LVL16:
+ 279              	.LFB139:
+ 228:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 229:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 230:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Toggles the selected LED.
+ 231:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Led: Specifies the Led to be toggled. 
+ 232:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 233:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg LED2  
+ 234:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 235:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_LED_Toggle(Led_TypeDef Led)
+ 236:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 280              		.loc 1 236 1 is_stmt 1 view -0
+ 281              		.cfi_startproc
+ 282              		@ args = 0, pretend = 0, frame = 0
+ 283              		@ frame_needed = 0, uses_anonymous_args = 0
+ 284              		.loc 1 236 1 is_stmt 0 view .LVU46
+ 285 0000 08B5     		push	{r3, lr}
+ 286              	.LCFI8:
+ 287              		.cfi_def_cfa_offset 8
+ 288              		.cfi_offset 3, -8
+ARM GAS  /tmp/ccWtadlK.s 			page 10
+
+
+ 289              		.cfi_offset 14, -4
+ 237:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   HAL_GPIO_TogglePin(GPIO_PORT[Led], GPIO_PIN[Led]);
+ 290              		.loc 1 237 3 is_stmt 1 view .LVU47
+ 291 0002 2021     		movs	r1, #32
+ 292 0004 024B     		ldr	r3, .L22
+ 293 0006 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 294              	.LVL17:
+ 295              		.loc 1 237 3 is_stmt 0 view .LVU48
+ 296 000a FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 297              	.LVL18:
+ 238:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 298              		.loc 1 238 1 view .LVU49
+ 299 000e 08BD     		pop	{r3, pc}
+ 300              	.L23:
+ 301              		.align	2
+ 302              	.L22:
+ 303 0010 00000000 		.word	GPIO_PORT
+ 304              		.cfi_endproc
+ 305              	.LFE139:
+ 307              		.section	.text.BSP_PB_Init,"ax",%progbits
+ 308              		.align	1
+ 309              		.global	BSP_PB_Init
+ 310              		.syntax unified
+ 311              		.thumb
+ 312              		.thumb_func
+ 314              	BSP_PB_Init:
+ 315              	.LVL19:
+ 316              	.LFB140:
+ 239:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 240:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 241:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Configures Button GPIO and EXTI Line.
+ 242:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Button: Specifies the Button to be configured.
+ 243:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter should be: BUTTON_KEY
+ 244:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  ButtonMode: Specifies Button mode.
+ 245:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter can be one of following parameters:   
+ 246:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg BUTTON_MODE_GPIO: Button will be used as simple IO 
+ 247:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *     @arg BUTTON_MODE_EXTI: Button will be connected to EXTI line with interrupt
+ 248:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *                            generation capability  
+ 249:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 250:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_PB_Init(Button_TypeDef Button, ButtonMode_TypeDef ButtonMode)
+ 251:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 317              		.loc 1 251 1 is_stmt 1 view -0
+ 318              		.cfi_startproc
+ 319              		@ args = 0, pretend = 0, frame = 24
+ 320              		@ frame_needed = 0, uses_anonymous_args = 0
+ 321              		.loc 1 251 1 is_stmt 0 view .LVU51
+ 322 0000 30B5     		push	{r4, r5, lr}
+ 323              	.LCFI9:
+ 324              		.cfi_def_cfa_offset 12
+ 325              		.cfi_offset 4, -12
+ 326              		.cfi_offset 5, -8
+ 327              		.cfi_offset 14, -4
+ 328 0002 87B0     		sub	sp, sp, #28
+ 329              	.LCFI10:
+ 330              		.cfi_def_cfa_offset 40
+ 331 0004 0546     		mov	r5, r0
+ 252:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   GPIO_InitTypeDef GPIO_InitStruct;
+ARM GAS  /tmp/ccWtadlK.s 			page 11
+
+
+ 332              		.loc 1 252 3 is_stmt 1 view .LVU52
+ 253:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 254:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   /* Enable the BUTTON Clock */
+ 255:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   BUTTONx_GPIO_CLK_ENABLE(Button);
+ 333              		.loc 1 255 3 view .LVU53
+ 334              	.LBB3:
+ 335              		.loc 1 255 3 view .LVU54
+ 336 0006 0023     		movs	r3, #0
+ 337 0008 0093     		str	r3, [sp]
+ 338              		.loc 1 255 3 view .LVU55
+ 339 000a 1A4B     		ldr	r3, .L30
+ 340 000c 1A6B     		ldr	r2, [r3, #48]
+ 341 000e 42F00402 		orr	r2, r2, #4
+ 342 0012 1A63     		str	r2, [r3, #48]
+ 343              		.loc 1 255 3 view .LVU56
+ 344 0014 1B6B     		ldr	r3, [r3, #48]
+ 345 0016 03F00403 		and	r3, r3, #4
+ 346 001a 0093     		str	r3, [sp]
+ 347              		.loc 1 255 3 view .LVU57
+ 348 001c 009B     		ldr	r3, [sp]
+ 349              	.LBE3:
+ 350              		.loc 1 255 3 view .LVU58
+ 256:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 257:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(ButtonMode == BUTTON_MODE_GPIO)
+ 351              		.loc 1 257 3 view .LVU59
+ 352              		.loc 1 257 5 is_stmt 0 view .LVU60
+ 353 001e 0C46     		mov	r4, r1
+ 354 0020 19B1     		cbz	r1, .L28
+ 355              	.LVL20:
+ 356              	.L25:
+ 258:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 259:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Configure Button pin as input */
+ 260:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pin = BUTTON_PIN[Button];
+ 261:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 262:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+ 263:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 265:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 266:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   
+ 267:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   if(ButtonMode == BUTTON_MODE_EXTI)
+ 357              		.loc 1 267 3 is_stmt 1 view .LVU61
+ 358              		.loc 1 267 5 is_stmt 0 view .LVU62
+ 359 0022 012C     		cmp	r4, #1
+ 360 0024 0FD0     		beq	.L29
+ 361              	.L24:
+ 268:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   {
+ 269:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Configure Button pin as input with External interrupt */
+ 270:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pin = BUTTON_PIN[Button];
+ 271:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 272:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING; 
+ 273:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 274:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 275:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     /* Enable and set Button EXTI Interrupt to the lowest priority */
+ 276:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_SetPriority((IRQn_Type)(BUTTON_IRQn[Button]), 0x0F, 0x00);
+ 277:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_EnableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 278:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 279:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ARM GAS  /tmp/ccWtadlK.s 			page 12
+
+
+ 362              		.loc 1 279 1 view .LVU63
+ 363 0026 07B0     		add	sp, sp, #28
+ 364              	.LCFI11:
+ 365              		.cfi_remember_state
+ 366              		.cfi_def_cfa_offset 12
+ 367              		@ sp needed
+ 368 0028 30BD     		pop	{r4, r5, pc}
+ 369              	.LVL21:
+ 370              	.L28:
+ 371              	.LCFI12:
+ 372              		.cfi_restore_state
+ 260:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 373              		.loc 1 260 5 is_stmt 1 view .LVU64
+ 260:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+ 374              		.loc 1 260 25 is_stmt 0 view .LVU65
+ 375 002a 4FF40053 		mov	r3, #8192
+ 376 002e 0193     		str	r3, [sp, #4]
+ 261:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+ 377              		.loc 1 261 5 is_stmt 1 view .LVU66
+ 261:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+ 378              		.loc 1 261 26 is_stmt 0 view .LVU67
+ 379 0030 0291     		str	r1, [sp, #8]
+ 262:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 380              		.loc 1 262 5 is_stmt 1 view .LVU68
+ 262:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FAST;
+ 381              		.loc 1 262 26 is_stmt 0 view .LVU69
+ 382 0032 0223     		movs	r3, #2
+ 383 0034 0393     		str	r3, [sp, #12]
+ 263:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 384              		.loc 1 263 5 is_stmt 1 view .LVU70
+ 263:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 385              		.loc 1 263 27 is_stmt 0 view .LVU71
+ 386 0036 0493     		str	r3, [sp, #16]
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 387              		.loc 1 264 5 is_stmt 1 view .LVU72
+ 388 0038 01A9     		add	r1, sp, #4
+ 389              	.LVL22:
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 390              		.loc 1 264 5 is_stmt 0 view .LVU73
+ 391 003a 0F4B     		ldr	r3, .L30+4
+ 392 003c 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 393              	.LVL23:
+ 264:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 394              		.loc 1 264 5 view .LVU74
+ 395 0040 FFF7FEFF 		bl	HAL_GPIO_Init
+ 396              	.LVL24:
+ 397 0044 EDE7     		b	.L25
+ 398              	.L29:
+ 270:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 399              		.loc 1 270 5 is_stmt 1 view .LVU75
+ 270:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 400              		.loc 1 270 25 is_stmt 0 view .LVU76
+ 401 0046 4FF40053 		mov	r3, #8192
+ 402 004a 0193     		str	r3, [sp, #4]
+ 271:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING; 
+ 403              		.loc 1 271 5 is_stmt 1 view .LVU77
+ 271:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING; 
+ARM GAS  /tmp/ccWtadlK.s 			page 13
+
+
+ 404              		.loc 1 271 26 is_stmt 0 view .LVU78
+ 405 004c 0023     		movs	r3, #0
+ 406 004e 0393     		str	r3, [sp, #12]
+ 272:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 407              		.loc 1 272 5 is_stmt 1 view .LVU79
+ 272:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &GPIO_InitStruct);
+ 408              		.loc 1 272 26 is_stmt 0 view .LVU80
+ 409 0050 4FF40413 		mov	r3, #2162688
+ 410 0054 0293     		str	r3, [sp, #8]
+ 273:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     
+ 411              		.loc 1 273 5 is_stmt 1 view .LVU81
+ 412 0056 01A9     		add	r1, sp, #4
+ 413 0058 074B     		ldr	r3, .L30+4
+ 414 005a 53F82500 		ldr	r0, [r3, r5, lsl #2]
+ 415 005e FFF7FEFF 		bl	HAL_GPIO_Init
+ 416              	.LVL25:
+ 276:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_EnableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 417              		.loc 1 276 5 view .LVU82
+ 418 0062 0022     		movs	r2, #0
+ 419 0064 0F21     		movs	r1, #15
+ 420 0066 2820     		movs	r0, #40
+ 421 0068 FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 422              	.LVL26:
+ 277:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   }
+ 423              		.loc 1 277 5 view .LVU83
+ 424 006c 2820     		movs	r0, #40
+ 425 006e FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 426              	.LVL27:
+ 427              		.loc 1 279 1 is_stmt 0 view .LVU84
+ 428 0072 D8E7     		b	.L24
+ 429              	.L31:
+ 430              		.align	2
+ 431              	.L30:
+ 432 0074 00380240 		.word	1073887232
+ 433 0078 00000000 		.word	BUTTON_PORT
+ 434              		.cfi_endproc
+ 435              	.LFE140:
+ 437              		.section	.text.BSP_PB_DeInit,"ax",%progbits
+ 438              		.align	1
+ 439              		.global	BSP_PB_DeInit
+ 440              		.syntax unified
+ 441              		.thumb
+ 442              		.thumb_func
+ 444              	BSP_PB_DeInit:
+ 445              	.LVL28:
+ 446              	.LFB141:
+ 280:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 281:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 282:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Push Button DeInit.
+ 283:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Button: Button to be configured
+ 284:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter should be: BUTTON_KEY
+ 285:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @note PB DeInit does not disable the GPIO clock
+ 286:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 287:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** void BSP_PB_DeInit(Button_TypeDef Button)
+ 288:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 447              		.loc 1 288 1 is_stmt 1 view -0
+ 448              		.cfi_startproc
+ARM GAS  /tmp/ccWtadlK.s 			page 14
+
+
+ 449              		@ args = 0, pretend = 0, frame = 24
+ 450              		@ frame_needed = 0, uses_anonymous_args = 0
+ 451              		.loc 1 288 1 is_stmt 0 view .LVU86
+ 452 0000 30B5     		push	{r4, r5, lr}
+ 453              	.LCFI13:
+ 454              		.cfi_def_cfa_offset 12
+ 455              		.cfi_offset 4, -12
+ 456              		.cfi_offset 5, -8
+ 457              		.cfi_offset 14, -4
+ 458 0002 87B0     		sub	sp, sp, #28
+ 459              	.LCFI14:
+ 460              		.cfi_def_cfa_offset 40
+ 461 0004 0546     		mov	r5, r0
+ 289:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     GPIO_InitTypeDef gpio_init_structure;
+ 462              		.loc 1 289 5 is_stmt 1 view .LVU87
+ 290:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 291:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     gpio_init_structure.Pin = BUTTON_PIN[Button];
+ 463              		.loc 1 291 5 view .LVU88
+ 464              		.loc 1 291 29 is_stmt 0 view .LVU89
+ 465 0006 4FF40054 		mov	r4, #8192
+ 466 000a 0194     		str	r4, [sp, #4]
+ 292:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_NVIC_DisableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 467              		.loc 1 292 5 is_stmt 1 view .LVU90
+ 468 000c 2820     		movs	r0, #40
+ 469              	.LVL29:
+ 470              		.loc 1 292 5 is_stmt 0 view .LVU91
+ 471 000e FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 472              	.LVL30:
+ 293:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****     HAL_GPIO_DeInit(BUTTON_PORT[Button], gpio_init_structure.Pin);
+ 473              		.loc 1 293 5 is_stmt 1 view .LVU92
+ 474 0012 2146     		mov	r1, r4
+ 475 0014 034B     		ldr	r3, .L34
+ 476 0016 53F82500 		ldr	r0, [r3, r5, lsl #2]
+ 477 001a FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 478              	.LVL31:
+ 294:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 479              		.loc 1 294 1 is_stmt 0 view .LVU93
+ 480 001e 07B0     		add	sp, sp, #28
+ 481              	.LCFI15:
+ 482              		.cfi_def_cfa_offset 12
+ 483              		@ sp needed
+ 484 0020 30BD     		pop	{r4, r5, pc}
+ 485              	.LVL32:
+ 486              	.L35:
+ 487              		.loc 1 294 1 view .LVU94
+ 488 0022 00BF     		.align	2
+ 489              	.L34:
+ 490 0024 00000000 		.word	BUTTON_PORT
+ 491              		.cfi_endproc
+ 492              	.LFE141:
+ 494              		.section	.text.BSP_PB_GetState,"ax",%progbits
+ 495              		.align	1
+ 496              		.global	BSP_PB_GetState
+ 497              		.syntax unified
+ 498              		.thumb
+ 499              		.thumb_func
+ 501              	BSP_PB_GetState:
+ARM GAS  /tmp/ccWtadlK.s 			page 15
+
+
+ 502              	.LVL33:
+ 503              	.LFB142:
+ 295:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** 
+ 296:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** /**
+ 297:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @brief  Returns the selected Button state.
+ 298:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @param  Button: Specifies the Button to be checked.
+ 299:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   *   This parameter should be: BUTTON_KEY  
+ 300:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   * @retval The Button GPIO pin value.
+ 301:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   */
+ 302:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** uint32_t BSP_PB_GetState(Button_TypeDef Button)
+ 303:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** {
+ 504              		.loc 1 303 1 is_stmt 1 view -0
+ 505              		.cfi_startproc
+ 506              		@ args = 0, pretend = 0, frame = 0
+ 507              		@ frame_needed = 0, uses_anonymous_args = 0
+ 508              		.loc 1 303 1 is_stmt 0 view .LVU96
+ 509 0000 08B5     		push	{r3, lr}
+ 510              	.LCFI16:
+ 511              		.cfi_def_cfa_offset 8
+ 512              		.cfi_offset 3, -8
+ 513              		.cfi_offset 14, -4
+ 304:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c ****   return HAL_GPIO_ReadPin(BUTTON_PORT[Button], BUTTON_PIN[Button]);
+ 514              		.loc 1 304 3 is_stmt 1 view .LVU97
+ 515              		.loc 1 304 10 is_stmt 0 view .LVU98
+ 516 0002 4FF40051 		mov	r1, #8192
+ 517 0006 034B     		ldr	r3, .L38
+ 518 0008 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 519              	.LVL34:
+ 520              		.loc 1 304 10 view .LVU99
+ 521 000c FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 522              	.LVL35:
+ 305:Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.c **** }
+ 523              		.loc 1 305 1 view .LVU100
+ 524 0010 08BD     		pop	{r3, pc}
+ 525              	.L39:
+ 526 0012 00BF     		.align	2
+ 527              	.L38:
+ 528 0014 00000000 		.word	BUTTON_PORT
+ 529              		.cfi_endproc
+ 530              	.LFE142:
+ 532              		.global	BUTTON_IRQn
+ 533              		.section	.rodata.BUTTON_IRQn,"a"
+ 534              		.align	2
+ 537              	BUTTON_IRQn:
+ 538 0000 28       		.ascii	"("
+ 539              		.global	BUTTON_PIN
+ 540              		.section	.rodata.BUTTON_PIN,"a"
+ 541              		.align	2
+ 544              	BUTTON_PIN:
+ 545 0000 0020     		.short	8192
+ 546              		.global	BUTTON_PORT
+ 547              		.section	.data.BUTTON_PORT,"aw"
+ 548              		.align	2
+ 551              	BUTTON_PORT:
+ 552 0000 00080240 		.word	1073874944
+ 553              		.global	GPIO_PIN
+ 554              		.section	.rodata.GPIO_PIN,"a"
+ARM GAS  /tmp/ccWtadlK.s 			page 16
+
+
+ 555              		.align	2
+ 558              	GPIO_PIN:
+ 559 0000 2000     		.short	32
+ 560              		.global	GPIO_PORT
+ 561              		.section	.data.GPIO_PORT,"aw"
+ 562              		.align	2
+ 565              	GPIO_PORT:
+ 566 0000 00000240 		.word	1073872896
+ 567              		.text
+ 568              	.Letext0:
+ 569              		.file 2 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 570              		.file 3 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 571              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 572              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 573              		.file 6 "Drivers/BSP/STM32F4xx-Nucleo/stm32f4xx_nucleo.h"
+ 574              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h"
+ARM GAS  /tmp/ccWtadlK.s 			page 17
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32f4xx_nucleo.c
+     /tmp/ccWtadlK.s:21     .text.BSP_GetVersion:00000000 $t
+     /tmp/ccWtadlK.s:27     .text.BSP_GetVersion:00000000 BSP_GetVersion
+     /tmp/ccWtadlK.s:41     .text.BSP_GetVersion:00000004 $d
+     /tmp/ccWtadlK.s:46     .text.BSP_LED_Init:00000000 $t
+     /tmp/ccWtadlK.s:52     .text.BSP_LED_Init:00000000 BSP_LED_Init
+     /tmp/ccWtadlK.s:131    .text.BSP_LED_Init:00000048 $d
+     /tmp/ccWtadlK.s:565    .data.GPIO_PORT:00000000 GPIO_PORT
+     /tmp/ccWtadlK.s:137    .text.BSP_LED_DeInit:00000000 $t
+     /tmp/ccWtadlK.s:143    .text.BSP_LED_DeInit:00000000 BSP_LED_DeInit
+     /tmp/ccWtadlK.s:190    .text.BSP_LED_DeInit:00000024 $d
+     /tmp/ccWtadlK.s:195    .text.BSP_LED_On:00000000 $t
+     /tmp/ccWtadlK.s:201    .text.BSP_LED_On:00000000 BSP_LED_On
+     /tmp/ccWtadlK.s:228    .text.BSP_LED_On:00000014 $d
+     /tmp/ccWtadlK.s:233    .text.BSP_LED_Off:00000000 $t
+     /tmp/ccWtadlK.s:239    .text.BSP_LED_Off:00000000 BSP_LED_Off
+     /tmp/ccWtadlK.s:266    .text.BSP_LED_Off:00000014 $d
+     /tmp/ccWtadlK.s:271    .text.BSP_LED_Toggle:00000000 $t
+     /tmp/ccWtadlK.s:277    .text.BSP_LED_Toggle:00000000 BSP_LED_Toggle
+     /tmp/ccWtadlK.s:303    .text.BSP_LED_Toggle:00000010 $d
+     /tmp/ccWtadlK.s:308    .text.BSP_PB_Init:00000000 $t
+     /tmp/ccWtadlK.s:314    .text.BSP_PB_Init:00000000 BSP_PB_Init
+     /tmp/ccWtadlK.s:432    .text.BSP_PB_Init:00000074 $d
+     /tmp/ccWtadlK.s:551    .data.BUTTON_PORT:00000000 BUTTON_PORT
+     /tmp/ccWtadlK.s:438    .text.BSP_PB_DeInit:00000000 $t
+     /tmp/ccWtadlK.s:444    .text.BSP_PB_DeInit:00000000 BSP_PB_DeInit
+     /tmp/ccWtadlK.s:490    .text.BSP_PB_DeInit:00000024 $d
+     /tmp/ccWtadlK.s:495    .text.BSP_PB_GetState:00000000 $t
+     /tmp/ccWtadlK.s:501    .text.BSP_PB_GetState:00000000 BSP_PB_GetState
+     /tmp/ccWtadlK.s:528    .text.BSP_PB_GetState:00000014 $d
+     /tmp/ccWtadlK.s:537    .rodata.BUTTON_IRQn:00000000 BUTTON_IRQn
+     /tmp/ccWtadlK.s:534    .rodata.BUTTON_IRQn:00000000 $d
+     /tmp/ccWtadlK.s:544    .rodata.BUTTON_PIN:00000000 BUTTON_PIN
+     /tmp/ccWtadlK.s:541    .rodata.BUTTON_PIN:00000000 $d
+     /tmp/ccWtadlK.s:548    .data.BUTTON_PORT:00000000 $d
+     /tmp/ccWtadlK.s:558    .rodata.GPIO_PIN:00000000 GPIO_PIN
+     /tmp/ccWtadlK.s:555    .rodata.GPIO_PIN:00000000 $d
+     /tmp/ccWtadlK.s:562    .data.GPIO_PORT:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GPIO_Init
+HAL_GPIO_WritePin
+HAL_GPIO_DeInit
+HAL_GPIO_TogglePin
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+HAL_NVIC_DisableIRQ
+HAL_GPIO_ReadPin
