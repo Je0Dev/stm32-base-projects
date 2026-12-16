@@ -16,8 +16,26 @@
 ### base2
 
 <img width="3239" height="2682" alt="image02" src="https://github.com/user-attachments/assets/6dbe80b1-7516-4f8f-ae9b-dbaa48daa3d6" />
-<<<<<<< HEAD
 
 
 ### base 3
+
+
+<img width="3060" height="4080" alt="imagewow" src="https://github.com/user-attachments/assets/cb26f54b-0973-4de1-84ad-e43751c0bbcb" />
+
+
+
+
+<img width="647" height="584" alt="cube1" src="https://github.com/user-attachments/assets/3c9ba24f-0b0b-443a-94eb-d37488cb61a4" />
+
+
+<img width="667" height="466" alt="putty1" src="https://github.com/user-attachments/assets/bf697bfd-7bb8-44e7-94c7-b31068785131" />
+
+
+
+
+
+
+
+
 
