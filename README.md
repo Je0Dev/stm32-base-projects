@@ -26,11 +26,18 @@
 
 
 
-
 <img width="647" height="584" alt="cube1" src="https://github.com/user-attachments/assets/3c9ba24f-0b0b-443a-94eb-d37488cb61a4" />
 
 
 <img width="667" height="466" alt="putty1" src="https://github.com/user-attachments/assets/bf697bfd-7bb8-44e7-94c7-b31068785131" />
+
+
+
+
+### base 4
+
+
+<img width="3130" height="2668" alt="image123456" src="https://github.com/user-attachments/assets/f8c09da9-42a3-4f39-a201-f3af44b0202c" />
 
 
 
