@@ -2,6 +2,7 @@
 
 ---
 
+>do not forget to ground the grounds together!
 
 
 ### base1
